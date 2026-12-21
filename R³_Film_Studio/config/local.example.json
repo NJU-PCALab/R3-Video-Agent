@@ -1,0 +1,49 @@
+{
+  "image": {
+    "kind": "local_worker",
+    "model": "Qwen-Image-2.1",
+    "parameters": {
+      "height": 768,
+      "num_inference_steps": 40,
+      "true_cfg_scale": 1.0,
+      "width": 1344
+    },
+    "timeout_seconds": 1800,
+    "python": "/path/to/image-python",
+    "model_path": "/path/to/image-weights"
+  },
+  "audio": {
+    "python": "/path/to/audio-python",
+    "models": {
+      "voice_design": "/path/to/voice_design",
+      "voice_clone": "/path/to/voice_clone",
+      "music": "/path/to/music"
+    },
+    "music_source": "/path/to/music-backend",
+    "voice_design_backend": "pika6_portrait"
+  },
+  "speech": {
+    "version": "grounded_speech_release",
+    "asr_model_path": "/path/to/asr-weights",
+    "asr_python": "/path/to/asr-python"
+  },
+  "video": {
+    "backend": "diffsynth",
+    "diffsynth_python": "/absolute/path/to/h3-worker-python",
+    "diffsynth_project": "/absolute/path/to/diffsynth-checkout",
+    "ref2va_weights": "/absolute/path/to/ref2va-weights",
+    "fl2va_weights": "/absolute/path/to/fl2va-weights",
+    "export_width": 1344,
+    "export_height": 768,
+    "acceleration_profile": "balanced",
+    "inference_steps": 50,
+    "attention_backend": "flash_attn_3",
+    "pdd_base_variant": "ref2va",
+    "pdd_lora_path": "/absolute/path/to/ref2va-adapter",
+    "pdd_lora_sha256": "111c82e669f6e20e628228172edf39395f1a9fc3ad049793895e542c0f55b18c",
+    "fl2va_pdd_lora_path": "/absolute/path/to/fl2va-adapter",
+    "fl2va_pdd_lora_sha256": "0b29be7042d883970eb0c20774a9ba03d95669ed80a721bb4d21be8ea0d0a196",
+    "pika_ref2va_lora_path": "/path/to/pika_adapter.safetensors",
+    "pika_ref2va_lora_sha256": "eef684ba1258f0cdbbbda6128188ad2688417f2eb17ff875375e74a32b6d61b5"
+  }
+}

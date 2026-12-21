@@ -1,0 +1,254 @@
+.as-view {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+}
+.as-view [hidden] {
+  display: none !important;
+}
+.as-tools {
+  display: grid;
+  gap: 9px;
+}
+.as-search,
+.as-filters select {
+  min-width: 0;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.as-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+}
+.as-search:focus-within {
+  border-color: var(--hot);
+}
+.as-search svg {
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--sub);
+}
+.as-search input {
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+.as-filters {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.83fr) minmax(0, 1.17fr);
+  gap: 6px;
+}
+.as-filters select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.86rem;
+  height: 34px;
+  padding: 0 6px;
+}
+.as-count {
+  font-size: 0.8rem;
+  margin: 15px 0 9px;
+}
+.as-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(122px, 100%), 1fr));
+  gap: 9px;
+}
+.as-card {
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--ink);
+  background: var(--bg);
+  text-align: left;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.as-card:hover {
+  border-color: var(--sub);
+}
+.as-thumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  position: relative;
+  background: #141618;
+  color: var(--muted);
+}
+.as-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.as-thumb.as-audio {
+  background: #25221f;
+  color: var(--hot);
+}
+.as-thumb svg {
+  width: 32px;
+  height: 32px;
+}
+.as-thumb i {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  background: #161716c9;
+  border-radius: 50%;
+  padding: 4px;
+}
+.as-thumb i svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  color: var(--ink);
+}
+.as-caption {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 9px 10px;
+}
+.as-caption strong {
+  font-size: 0.87rem;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+.as-caption small,
+.as-record {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.as-status {
+  font-size: 0.73rem;
+  width: max-content;
+  color: var(--muted);
+}
+.as-status.as-ok {
+  color: var(--green);
+}
+.as-status.as-review {
+  color: var(--bad);
+}
+.as-empty {
+  margin: 0;
+  padding: 18px;
+  color: var(--sub);
+  grid-column: 1/-1;
+}
+.as-more {
+  display: block;
+  margin: 10px 0 0;
+  width: 100%;
+}
+.as-dialog {
+  width: min(800px, calc(100vw - 32px));
+  max-height: min(91dvh, 920px);
+  padding: 0;
+  margin: auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 20px 75px #0007;
+}
+.as-dialog::backdrop {
+  background: #050608ce;
+}
+.as-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 19px;
+}
+.as-dialog h2,
+.as-dialog .as-kicker {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.as-dialog h2 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+.as-dialog .as-kicker {
+  color: var(--sub);
+  font: 0.74rem var(--mono);
+  margin-bottom: 5px;
+}
+.as-dialog .as-close {
+  flex: 0 0 auto;
+}
+.as-stage {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  background: #101214;
+}
+.as-stage img,
+.as-stage video {
+  display: block;
+  max-width: 100%;
+  max-height: 58dvh;
+  object-fit: contain;
+}
+.as-stage.as-audio {
+  padding: 24px 16px;
+}
+.as-stage audio {
+  width: min(100%, 540px);
+}
+.as-record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 11px 19px;
+  overflow-wrap: anywhere;
+}
+.as-dialog nav:not(:empty) {
+  padding: 0 19px 16px;
+}
+.as-dialog nav p {
+  margin: 0 0 7px;
+  font-size: 0.8rem;
+}
+.as-peers {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.as-peers button {
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 0.82rem;
+}
+.as-peers [aria-pressed="true"] {
+  border-color: var(--hot);
+  color: var(--hot);
+}
+@media (max-width: 550px) {
+  .as-dialog {
+    width: calc(100vw - 18px);
+    border-radius: 12px;
+  }
+  .as-dialog header,
+  .as-record {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}

@@ -2,7 +2,29 @@
 
 **Revise, Replan, Remember: An Agentic Harness for Self-Improving Long-Form Audiovisual Storytelling**
 
-[Technical Report](docs/R3_VideoAgent.pdf) · [Project Page](https://chenzhaonju.github.io/R3Agent/)
+[Technical Report](docs/R3_VideoAgent.pdf) · [Project Page](https://chenzhaonju.github.io/R3Agent/) · [R³ Film Studio](R³_Film_Studio/README.md) · [Quick start](R³_Film_Studio/README.md#open-the-studio)
+
+## New · R³ Film Studio
+
+[R³ Film Studio](R³_Film_Studio/) brings the Agent into a browser workspace. Start with a story idea or a screenplay, follow production clip by clip and edit the finished film. The Studio package includes its own Agent, local model workers and a timeline editor.
+
+[![R³ Film Studio with a story brief and a choice of automatic or step-by-step production](R³_Film_Studio/docs/studio.png)](R³_Film_Studio/README.md)
+
+**Choose how much to direct.** In automatic mode, R³ writes the script, plans the clips, prepares references and selects takes. Optional full preflight checks speaker assignments, reference images, voice samples and the compiled H3 requests before filming. In step-by-step mode, you can change prompts, edit the screenplay and storyboard, and approve individual reference images.
+
+| [Direct a scene](R³_Film_Studio/README.md#step-by-step-production) | [Choose model providers](R³_Film_Studio/README.md#choose-providers) |
+| :--- | :--- |
+| [![Step-by-step workspace with four production stages](R³_Film_Studio/docs/staged.png)](R³_Film_Studio/docs/staged.png) | [![Model selection and a blank API key field](R³_Film_Studio/docs/providers.png)](R³_Film_Studio/docs/providers.png) |
+
+**From a scene to a cut.** The story director decides what the audience needs to see. The shooting director plans camera setups and cuts within each clip. R³ reviews the generated picture and sound, then uses that feedback to revise takes and plan what comes next. In the editor, start with a rough cut, trim or reorder clips and compare exports without changing the source footage.
+
+**Run it on your own machine.** Image, voice and video generation use local workers. Bring your own cloud API keys for writing, casting and review. You can try the Chinese-language interface and save a draft before installing the GPU models.
+
+[Install Film Studio](R³_Film_Studio/README.md#open-the-studio) · [Set up GPU workers](R³_Film_Studio/docs/runtime.md) · [Browse the code](R³_Film_Studio/)
+
+## Command-line harness
+
+The sections below cover the standalone harness at the repository root. Film Studio has a [separate setup guide](R³_Film_Studio/README.md).
 
 Give the harness a story, a cast with stable identities, a language and a duration window. It drafts and reviews the screenplay, prepares a shot plan, generates reference assets, then produces and reviews one audiovisual shot at a time. The main outputs are a film with its native soundtrack, an ordered record of the selected takes and a report with unresolved review findings.
 

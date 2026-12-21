@@ -2,7 +2,7 @@
   "files": {
     ".gitignore": "f2b8c7eb9b81f2b24257a9e600000d7bdd9746f6b06639eea186cbd111b5b68d",
     "LICENSE": "72884eb1ef32f4974124c83b428147c93b82046d31e4d7fedd36856f6220505e",
-    "README.md": "bce699fa2de6430d9160472065158141efbc0bd3c8d55e3330a0681264ae0aab",
+    "README.md": "608158463019c149b54e9476e402b79ff4d587ca72669a19b541160b011a5b46",
     "backend/lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "backend/lib/h3_av/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "backend/lib/h3_av/config.py": "59edd86730e652a976811ae3a86b9bd40169a848d3deb7393db67fae2e01ce53",

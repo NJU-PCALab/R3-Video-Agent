@@ -1,0 +1,84 @@
+{
+  "target_seconds": 225,
+  "max_final_seconds": 300,
+  "max_real_takes_per_clip": 3,
+  "global_checkpoint_every": 3,
+  "review_system": {
+    "version": "feedback",
+    "visual_provider": "doubao",
+    "audiovisual_provider": "gemini",
+    "decision_provider": "glm",
+    "scores": "advisory_only",
+    "visual_sample_fps": 4,
+    "max_real_takes_per_clip": 3,
+    "observation_protocol": "content_evidence",
+    "visual_scope": "complete_previous_and_current_sampled_sequences",
+    "audiovisual_scope": "current_video_and_native_wav_only",
+    "max_investigations_per_role_per_candidate": 1,
+    "max_text_reconciliation_rounds": 1,
+    "evidence_policy": "observed_facts",
+    "decision_contract": "grounded_dispositions",
+    "applicability_contract": "speech_voice_applicability"
+  },
+  "editing_policy": {
+    "version": "shot_cuts",
+    "background_music": "none",
+    "automatic_frame_anchor_switch": false
+  },
+  "generation_contract": {
+    "version": "cast_reference_bound",
+    "cast": {}
+  },
+  "gpu_resource_admission": "assigned_gpu_idle",
+  "execution_contract": "asset_worker_lifecycle",
+  "duration_admission": "short_story_frames",
+  "worker_lifecycle_policy": {
+    "queue_timeout_seconds": 21600,
+    "resource_poll_seconds": 5,
+    "handoff_timeout_seconds": 90,
+    "exit_poll_seconds": 0.25
+  },
+  "completion_policy": {
+    "version": "completion_first",
+    "experience_loop": "lightweight_experience",
+    "dialogue_integrity": "literal_speech",
+    "max_video_takes": 3,
+    "formal_content_acceptance_independent": true
+  },
+  "memory_policy": {
+    "scope": "within_story"
+  },
+  "cross_host_rate_reservation": "atomic_directory",
+  "runtime_import_probe": "host_runtime_compute",
+  "production_contract": {
+    "version": "bounded_shot_inputs",
+    "max_action_beats": 3
+  },
+  "character_reference_policy": {
+    "version": "character_reference_stages",
+    "require_stage_declarations": true,
+    "max_stages_per_character": 8,
+    "allocation_authority": "host_family_cap",
+    "role_transition_modes": {},
+    "max_candidates_per_stage": 6
+  },
+  "glm_interval_seconds": 62,
+  "doubao_interval_seconds": 8,
+  "task_contract": {
+    "version": "production_duration",
+    "language": "Chinese"
+  },
+  "drama_profile": "short_drama_studio",
+  "industrial_production": {
+    "version": "production_studio",
+    "multishot": true,
+    "character_turnaround_refs": true
+  },
+  "shooting_director": true,
+  "director_handoff": true,
+  "production_assets_enabled": true,
+  "industrial_camera": true,
+  "exact_landscape_canvas": true,
+  "harness_source_rsi": false,
+  "post_score": false
+}
