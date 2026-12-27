@@ -1,0 +1,4 @@
+interface:
+  display_name: "R³ Film Harness"
+  short_description: "Direct, edit, score and review narrative films in Codex"
+  default_prompt: "Use $r3-film to turn my story into a film, review each batch, lock the master, finish the pacing and sound, then inspect the delivery copy."
