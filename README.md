@@ -25,7 +25,7 @@ All three versions use feedback from generated footage to shape what gets filmed
 | Version | Choose it when you want to… | Start here |
 | --- | --- | --- |
 | **1 · R³ Video Agent** · original research release | Study the [technical report](docs/R3_VideoAgent.pdf), run the command-line pipeline and inspect shot decisions and memory. | [Original CLI guide](#command-line-harness) · [Source](lite/) |
-| **2 · R³ Film Studio** · visual application | Work in a local browser, direct scenes step by step or run automatic production, then edit on a timeline. | [Open the Studio](R³_Film_Studio/README.md#open-the-studio) · [Interface](#r³-film-studio) |
+| **2 · R³ Film Studio** · visual application | Work in a local browser, direct scenes step by step or run automatic production, then edit on a timeline. | [Open the Studio](R³_Film_Studio/README.md#open-the-studio) · [Interface](#r-film-studio) |
 | **3 · R³ Film Harness** · latest | Direct a film in a Codex conversation, review batches of takes and return to a saved production for revisions. | [Install](R3-Film-Harness/README.md#install) · [Source](R3-Film-Harness/) · [Design](R3-Film-Harness/DESIGN.md) |
 
 ## R³ Film Harness
