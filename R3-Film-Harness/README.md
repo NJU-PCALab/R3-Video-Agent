@@ -56,9 +56,11 @@ Use macOS or Linux with Python 3.10 or later. Keep the checkout in a permanent l
 python3 install.py
 ```
 
-The installer registers the harness as a **Codex Skill**. It links [HARNESS.md](harness/HARNESS.md) to the local entry `$CODEX_HOME/skills/r3-film/SKILL.md` and links the supporting directories alongside it. The default Codex home is `~/.codex`. If you updated an earlier checkout in place, rerun the installer to refresh its links. It leaves installations from other checkouts untouched.
+The installer registers the harness as a **Codex Skill**. It copies [HARNESS.md](harness/HARNESS.md) to `$CODEX_HOME/skills/r3-film/SKILL.md` as a regular file so Codex can discover it. The scripts, renderer, assets, references and agent metadata stay linked to your checkout. The default Codex home is `~/.codex`.
 
-Run `python3 install.py --remove` from this directory to remove this checkout’s links. Your film folders stay in place.
+**Upgrading in place?** Rerun `python3 install.py` after pulling updates. It repairs the earlier symlink entry and refreshes the local copy when the source changes. It leaves other checkouts and locally edited installations untouched.
+
+Run `python3 install.py --remove` from this directory to remove this checkout’s registration. Your film folders stay in place.
 
 Start a fresh Codex conversation. Try a request with a clear stopping point.
 
@@ -118,7 +120,7 @@ flowchart TD
 | Generate pictures and voiced video | A provisioned Linux GPU host with Qwen Image, MiniMax H3 Ref2VA and the Pika six-step adapter. Choose [local rendering](harness/references/renderer.md) or [SSH and rsync](harness/references/remote.md). |
 | Optional speech evidence | A local Whisper model and Silero VAD in a separate worker environment. |
 
-The installer creates local links only. Model weights, GPU environments, music and footage are separate. The renderers read local model files. A remote render sends project data to the host you configure. Codex usage and GPU compute still have their own costs.
+Model weights, GPU environments, music and footage are separate. The renderers read local model files. A remote render sends project data to the host you configure. Codex usage and GPU compute still have their own costs.
 
 ## Make and review a film
 

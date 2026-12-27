@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,10 +30,52 @@ class Distribution(unittest.TestCase):
         self.assertNotIn("Traceback", p.stderr)
         return p.stdout
 
+    def assert_entry(self):
+        entry = self.link / "SKILL.md"
+        self.assertTrue(entry.is_file())
+        self.assertFalse(entry.is_symlink())
+        self.assertEqual(entry.read_bytes(), (HARNESS / "HARNESS.md").read_bytes())
+
+    def test_repair_symlink_entry(self):
+        self.link.mkdir(parents=True)
+        (self.link / "SKILL.md").symlink_to(HARNESS / "HARNESS.md")
+        for name in ("agents", "assets", "references", "renderer", "scripts"):
+            (self.link / name).symlink_to(HARNESS / name, target_is_directory=True)
+        self.run_cli(ROOT / "install.py")
+        self.assert_entry()
+        self.run_cli(ROOT / "install.py", "--remove")
+        self.assertFalse(self.link.exists())
+        self.assertTrue((HARNESS / "HARNESS.md").is_file())
+
+    def test_refresh_source_but_keep_user_edits(self):
+        repo = self.home / "checkout"
+        shutil.copytree(HARNESS, repo / "harness")
+        installer = shutil.copyfile(ROOT / "install.py", repo / "install.py")
+        self.run_cli(installer)
+        source = repo / "harness" / "HARNESS.md"
+        source.write_bytes(source.read_bytes() + b"\nUpdated guide\n")
+        self.run_cli(installer)
+        entry = self.link / "SKILL.md"
+        self.assertEqual(entry.read_bytes(), source.read_bytes())
+        entry.write_text("local edits")
+        for options in ((), ("--remove",)):
+            self.run_cli(installer, *options, expected=1)
+            self.assertEqual(entry.read_text(), "local edits")
+        self.assertTrue(source.read_bytes().endswith(b"Updated guide\n"))
+
+    def test_foreign_directory_link_survives(self):
+        other = self.home / "other checkout" / "skills" / "r3-film"
+        other.mkdir(parents=True)
+        self.link.parent.mkdir(parents=True)
+        self.link.symlink_to(other, target_is_directory=True)
+        for options in ((), ("--remove",)):
+            self.run_cli(ROOT / "install.py", *options, expected=1)
+            self.assertEqual(self.link.resolve(), other.resolve())
+
     def test_install_and_plan_without_packages(self):
         for _ in range(2):
             self.run_cli(ROOT / "install.py")
-        self.assertEqual((self.link / "SKILL.md").resolve(), HARNESS / "HARNESS.md")
+        self.assert_entry()
         for name in ("agents", "assets", "references", "renderer", "scripts"):
             self.assertEqual((self.link / name).resolve(), HARNESS / name)
         cli = (self.link / "scripts" / "film.py", self.project)
@@ -54,7 +97,7 @@ class Distribution(unittest.TestCase):
         self.link.parent.mkdir(parents=True)
         self.link.symlink_to(ROOT / "skills" / "r3-film", target_is_directory=True)
         self.run_cli(ROOT / "install.py")
-        self.assertEqual((self.link / "SKILL.md").resolve(), HARNESS / "HARNESS.md")
+        self.assert_entry()
         marker = self.link / "notes.txt"
         marker.write_text("keep")
         self.run_cli(ROOT / "install.py", "--remove", expected=1)
