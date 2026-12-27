@@ -3,7 +3,7 @@ from pathlib import Path
 import sys, subprocess, unittest, tempfile, io
 from contextlib import redirect_stdout
 import importlib.util
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/r3-film/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'harness/scripts'))
 import post
 from worker import write,load,digest
 

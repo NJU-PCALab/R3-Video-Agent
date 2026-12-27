@@ -2,7 +2,7 @@ import tempfile
 import json
 from pathlib import Path
 from unittest.mock import patch
-import test_skill as base
+import test_harness as base
 import geometry,casebook,worker,cut,cycle
 
 class Geometry(base.OfflineShoot):

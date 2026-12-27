@@ -1,6 +1,6 @@
 """Offline handoff after an interrupted request is superseded by a verified edit."""
 import json
-import test_skill as fixtures
+import test_harness as fixtures
 import batch
 import cut
 import film
@@ -11,7 +11,7 @@ class PriorBatches(fixtures.Project):
     def setUp(self):
         super().setUp()
         self.attach()
-        self.cfg=dict(workers=str(fixtures.SKILL/'renderer'),video={})
+        self.cfg=dict(workers=str(fixtures.HARNESS/'renderer'),video={})
         self.job=self.interrupt(batch.manifest(self.root,self.project,['c01'],0,self.cfg))
         self.previous=worker.load(self.job/'approved.json')
         self.clip['seed']+=1

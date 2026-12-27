@@ -9,8 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SKILL=Path(__file__).resolve().parents[1]/'skills'/'r3-film'
-sys.path.insert(0,str(SKILL/'scripts'))
+HARNESS=Path(__file__).resolve().parents[1]/'harness'
+sys.path.insert(0,str(HARNESS/'scripts'))
 import cut
 
 ROW=b'{"op":"remember","clip":"c01","note":"first"}'
@@ -41,7 +41,7 @@ class Journal(unittest.TestCase):
         self.assertEqual(cut.history(self.root),[json.loads(ROW),event])
 
     def test_cli_works_without_a_plan(self):
-        cmd=[sys.executable,'-B',str(SKILL/'scripts'/'film.py'),str(self.root),'recover-log']
+        cmd=[sys.executable,'-B',str(HARNESS/'scripts'/'film.py'),str(self.root),'recover-log']
         data=ROW+b'\n{"op":'
         self.path.write_bytes(data)
         preview=json.loads(subprocess.check_output(cmd,timeout=12))
@@ -115,9 +115,9 @@ class Journal(unittest.TestCase):
 
     def test_concurrent_repair_and_multiprocess_append(self):
         self.path.write_bytes(ROW+b'\n{')
-        (self.root/'film.json').write_bytes((SKILL/'assets'/'example.json').read_bytes())
+        (self.root/'film.json').write_bytes((HARNESS/'assets'/'example.json').read_bytes())
         def append(i):
-            subprocess.run([sys.executable,'-B',str(SKILL/'scripts'/'film.py'),str(self.root),
+            subprocess.run([sys.executable,'-B',str(HARNESS/'scripts'/'film.py'),str(self.root),
                 'note','remember','c01',str(i)],check=True,capture_output=True,timeout=12)
         with ThreadPoolExecutor(max_workers=6) as pool:
             repairs=list(pool.map(lambda _:cut.recover_journal(self.root,True),range(6)))

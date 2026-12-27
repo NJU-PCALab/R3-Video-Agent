@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"skills"/"r3-film"/"scripts"))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"harness"/"scripts"))
 import casebook, cycle, transfer
 from worker import fingerprint, write, load
 

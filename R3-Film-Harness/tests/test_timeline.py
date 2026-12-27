@@ -3,7 +3,7 @@ import json, math, shutil
 from decimal import Decimal
 import unittest
 from pathlib import Path
-import test_skill as fixtures
+import test_harness as fixtures
 import audit,cut,events,handoff,review,timeline,worker
 from timeline import frame_at, ranges, changes
 

@@ -1,6 +1,6 @@
 """Check evidence and recovery on a fresh offline project."""
 import json
-import test_skill as fixtures
+import test_harness as fixtures
 import cut, prepare, review, worker
 
 class Summary(fixtures.Project):
@@ -149,7 +149,7 @@ class Controls(fixtures.Project):
     def test_batch_proof_rejects_subset_and_wrong_take(self):
         import batch
         self.attach()
-        spec=batch.manifest(self.root,self.project,['c01'],0,dict(workers=str(fixtures.SKILL/'renderer'),video={}))
+        spec=batch.manifest(self.root,self.project,['c01'],0,dict(workers=str(fixtures.HARNESS/'renderer'),video={}))
         job=self.root/'batches'/worker.fingerprint(spec)[:16]
         worker.write(job/'approved.json',spec)
         with self.assertRaises(ValueError):
