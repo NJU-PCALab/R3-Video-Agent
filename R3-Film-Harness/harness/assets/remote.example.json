@@ -1,0 +1,8 @@
+{
+  "host": "film-renderer",
+  "port": 22,
+  "base": "/srv/film",
+  "script": "/srv/film/harness/scripts/film.py",
+  "runtime": "/srv/film/runtime.json",
+  "python": "/opt/film/bin/python3"
+}
