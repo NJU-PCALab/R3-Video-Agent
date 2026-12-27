@@ -1,0 +1,21 @@
+{
+  "tempo": {
+    "dialogue": 1.25,
+    "banter": 1.34,
+    "transition": 1.46,
+    "pickup": 1.5,
+    "reaction": 1.18,
+    "reveal": 1.14,
+    "handoff": 1.2,
+    "native": 1.0
+  },
+  "mix": {
+    "music_rms_db": -23,
+    "duck_db": 9,
+    "attack_s": 0.15,
+    "release_s": 0.40,
+    "merge_pause_s": 0.55,
+    "target_lufs": -15.0,
+    "peak_limit_dbtp": -1.0
+  }
+}

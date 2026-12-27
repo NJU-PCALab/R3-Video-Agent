@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R³ Film Harness · 看片台</title>
+<style>
+*{box-sizing:border-box}html{background:#131719;color:#f3efe7;font:15px/1.65 system-ui,"PingFang SC",sans-serif;color-scheme:dark}body{margin:0}article,header,main,footer{max-width:1360px;padding:0 4vw;margin:auto}header,nav,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{height:74px;justify-content:space-between;border-bottom:1px solid #394044}.logo,b{color:#ffb277}.logo{font:bold 22px Georgia}small,.mono,.muted{color:#a8b3b9}.mono,.tag,time,small{font:12px/1.55 ui-monospace,monospace;letter-spacing:.04em}article{padding-block:28px 24px}h1,h2,h3,p{margin:0}h1{font:600 clamp(28px,4vw,51px)/1.3 "Songti SC",serif;margin:7px 0 14px}h2{font-size:24px;line-height:1.48;margin:10px 0 20px}h3{font-size:16px}.tag,time{color:#ffb277}button,select{border-radius:7px;border:1px solid #434a4d;background:#1c2225;padding:9px 15px;color:inherit;cursor:pointer;font:inherit}button:hover,button:focus-visible,select:hover{border-color:#ffb277}button.on{background:#f9af78;color:#181e20;border-color:transparent;font-weight:bold}button:disabled{opacity:.3;cursor:auto}main{display:grid;grid-template-columns:minmax(214px,24%) minmax(0,1fr);gap:30px}aside{max-height:76vh;overflow:auto;position:sticky;top:15px;scrollbar-width:thin}aside button{width:100%;text-align:left;display:block;margin:0 0 6px;padding:12px 12px;border:1px solid transparent;background:transparent}aside button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}aside button.current{border-color:#916342;background:#392b23}aside button.current small{color:#ffb277}section{min-width:0}.stage{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:18px}.still,video{width:100%;border-radius:10px;display:block}.still{aspect-ratio:7/4;object-fit:cover}figure{margin:0;min-width:0}figcaption{padding:7px 0 13px;font-size:13px;color:#c6ccca}video{background:black;aspect-ratio:7/4;max-height:63vh}blockquote{font-family:"Songti SC",serif;font-size:20px;line-height:1.6;margin:4px 0 12px}details{border-top:1px solid #394044;padding:15px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1011;border-radius:8px;padding:19px;font:14px/1.7 ui-monospace,monospace;color:#ccd5d7}p{overflow-wrap:anywhere;margin:8px 0 12px}i{font-style:normal;font-weight:600;color:#ffb277}nav{gap:7px}nav button{font-size:14px;padding:7px 13px}.line{justify-content:space-between}.tile{padding:14px 0;border-top:1px solid #394044}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:16px}.gallery img{aspect-ratio:7/4;object-fit:cover;width:100%;border-radius:9px}.badge{font-size:12px;color:#afd5c1}.muted{font-size:14px}.wrap{margin:15px 0 16px}.full{grid-column:1/-1}.empty{padding:32px;background:#1b2225;border-radius:10px;color:#a8b3b9}footer{padding-block:45px}.shots{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:12px 0;border-top:1px solid #394044}.shots p{margin:0 0 6px}
+@media(max-width:780px){main,.stage{display:block}aside{position:static;display:flex;gap:5px;overflow-x:auto;margin-bottom:16px}aside button{flex:none;width:145px;font-size:13px}header{height:auto;padding-block:12px;gap:8px}nav button{padding:5px 9px}article{padding-block:18px}h2{font-size:20px}.gallery{grid-template-columns:1fr 1fr}.shots{grid-template-columns:45px 1fr}blockquote{font-size:18px}}
+.theatre{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,24%);gap:16px;align-items:start}
+.chapters{overflow:auto;max-height:min(57vh,36vw);scrollbar-width:thin}
+.chapters button{display:flex;gap:10px;text-align:left;border:0;background:none;letter-spacing:0;padding:10px 8px;font-size:14px;line-height:1.55;width:100%}
+.chapters time{padding-top:2px}
+.chapters .here{background:#392b23;color:#ffceac}
+.chapters button:hover{background:#253033}
+::cue{font:normal 90% sans-serif;color:#fff;background-color:rgba(0,0,0,.6)}
+@media(max-width:780px){.theatre{display:block}.chapters{margin:14px 0;max-height:240px}}
+.gallery img,.still{object-fit:contain;background:#0c1011}
+.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.strip img{aspect-ratio:2/3;object-fit:contain}
+.strip figure:first-child img{object-position:top}
+figcaption{overflow-wrap:anywhere}.sound{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px 0}
+audio{max-width:100%;height:35px}
+@media(max-width:750px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}header{height:auto;min-height:74px;padding-block:12px}.line{gap:6px}.line h3{overflow-wrap:anywhere}}
+</style>
+<header><div class="logo">R³ <span style="color:#f5efe6">Film Harness</span></div><nav id="tabs"></nav></header>
+<article><div class="tag">CODEX &nbsp; / &nbsp; DIRECTOR’S DESK</div><h1 id="title"></h1><div id="stats" class="muted"></div></article>
+<main><aside id="rail"></aside><section id="work"></section></main><footer class="mono">R³ FILM HARNESS &nbsp; / &nbsp; QWEN IMAGE &nbsp; + &nbsp; MINIMAX H3</footer>
+<script>
+const data=<!--DATA-->;
+const $=id=>document.getElementById(id), rows=data.rows, assets=data.assets;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>String(n).padStart(2,'0'), stamp=t=>num(Math.floor(t/60))+':'+num(Math.floor(t%60));
+let seconds=0,tab=0,index=0;
+rows.forEach(x=>{x.begin=seconds;seconds+=x.seconds});
+document.title=data.name+' · R³ Film Harness';$('title').textContent=data.name;
+$('stats').textContent='计划 '+stamp(seconds)+'  ·  '+rows.length+' 段  ·  '+rows.reduce((s,x)=>s+x.shots.length,0)+' 镜  ·  '+rows.filter(x=>x.takes.length).length+' 段有素材  ·  '+rows.filter(x=>x.takes.some(t=>t.chosen)).length+' 段已选';
+const names={portrait:'肖像',full:'全身 · 正面',profile:'全身 · 侧面',back:'全身 · 背面',master:'场景全景',reverse:'反打',cross:'侧景',hero:'主体',detail:'局部',composition:'构图',entry:'起幅',exit:'落幅',state:'状态'};
+const states={keep:'可用',limit:'有使用限制',avoid:'不采用',changed:'图片已变更',verify:'待核对',missing:'未生成',unreviewed:'待审看'};
+function gallery(keys,sheet=false){
+ return '<div class="gallery'+(sheet?' strip':'')+'">'+keys.map(k=>{
+  const a=assets[k], obs=a.actual;
+  const wording=(names[a.view]||a.view||a.name);
+  const used=rows.filter(x=>x.images.includes(k)).map(x=>x.id);
+  const photo=a.src?'<a href="'+esc(a.src)+'" target="_blank" rel="noopener"><img loading="lazy" alt="'+esc(a.name)+'" src="'+esc(a.src)+'"></a>':'<div class="empty">暂无已核验的图</div>';
+  const tag='<small>'+esc(a.review_only?'仅供审看':states[a.status])+'</small>';
+  return '<figure>'+photo+'<div class="line"><b>'+esc(sheet?wording:a.name)+'</b>'+tag+'</div><figcaption><small>'+esc(k)+'</small><br>'+
+   (obs?esc([obs.view&&'实拍 '+(names[obs.view]||obs.view),obs.hands,obs.state,obs.shows.join(' / '),obs.note].filter(Boolean).join(' · ')):esc(a.look))+
+   (a.parents.length?'<br>源图　'+esc(a.parents.join(' / ')):'')+
+   (used.length?'<br>计划引用　'+esc(used.join(' · ')):'')+'</figcaption></figure>';
+ }).join('')+'</div>'
+}
+function voiceList(k){
+ return (data.voices[k]||[]).map(v=>'<div class="sound"><span><b>'+esc(v.name)+'</b>　'+esc(v.tones.join(' / '))+(v.seconds?' · '+v.seconds+' s':'')+'</span>'+(v.src?'<audio preload="none" controls src="'+esc(v.src)+'"></audio>':'<small>音色待核对</small>')+'</div>').join('')
+}
+function castBook(){
+ const keys=Object.keys(assets), order=['portrait','full','profile','back'];
+ const people=keys.filter(k=>assets[k].kind==='cast'&&assets[k].of===k);
+ const group=(list,title)=>list.length?'<h2>'+title+'</h2>'+gallery(list):'';
+ return '<div class="line"><h2>定妆与置景</h2><small>点图查看原件　·　同一角色按镜头选择参考图</small></div>'+
+ people.map(k=>{
+  const children=keys.filter(j=>assets[j].of===k);
+  const strip=order.map(v=>children.find(j=>assets[j].view===v&&!assets[j].review_only)).filter(Boolean);
+  return '<div class="tile"><h3>'+esc(assets[k].name)+'</h3><p class="muted">'+esc(assets[k].look)+'</p>'+ (strip.length?gallery(strip,true):'')+
+  (strip.length<children.length?gallery(children.filter(j=>!strip.includes(j))):'')+voiceList(k)+'</div>'
+ }).join('')+[['set','场景与反打'],['prop','道具与状态'],['frame','关键帧 · 构图参考']].map(([kind,title])=>group(keys.filter(k=>assets[k].kind===kind),title)).join('')
+}
+function drama(){
+ const {timing:t,clips,links,revisit}=data.story
+ const info={open_promise:'尚未兑现',no_prior_witness:'人物知情依据缺失',state_change:'道具或状态跳变',no_prior_setup:'未见前置铺垫',no_prior_event:'找不到前因',rehearsal_over:'试读时间超窗'};
+ const text=(a,b)=>a?'<p><b>'+b+'</b>　'+esc(a)+'</p>':'';
+ return '<h2>剧本试读</h2><p>预计 '+t.planned_s+' 秒　·　'+t.lines+' 句对白　·　有台词的镜头共 '+t.line_window_s+' 秒　·　无台词镜头共 '+t.no_line_s+' 秒</p>'+
+ '<p class="muted">按分镜计划计算，有台词的镜长包含停顿和动作。因果检查仅覆盖标注的 '+t.annotated+' 镜。</p>'+
+ (revisit.length?'<div class="tile"><b>回看</b>'+revisit.map(r=>'<p>'+esc(r.at)+'　'+esc(info[r.check]||r.check)+'　'+esc([r.who,r.fact,r.promise,r.event,r.item,r.previous,r.expected].filter(Boolean).join(' · '))+'</p>').join('')+'</div>':'')+
+ clips.map((c,i)=>'<div class="tile"><div class="line"><h3>'+esc(c.id)+'　'+esc(c.beat)+'</h3>'+button('看分镜','display(0,'+i+')')+'</div>'+
+ c.shots.map((s,j)=>{const st=s.story||{}, here=links.filter(l=>l.at===s.at);
+ return '<div class="shots"><time>'+s.span_s[0]+'–'+s.span_s[1]+'s</time><div>'+text(st.goal,'意图')+text(st.change,'变化')+
+ (rows[i].shots[j].lines||[]).map(([p,w])=>text(w,assets[p].name)).join('')+
+ (here.length?'<small>'+here.map(l=>esc(l.source+' → '+s.at+' · '+(l.fact||l.promise||l.item||l.event||l.kind))).join('　')+'</small>':'')+
+ (!st.change&&!st.goal?'<p class="muted">'+esc(rows[i].shots[j].view)+'</p>':'')+'</div></div>'}).join('')+'</div>').join('')
+}
+
+const video=src=>'<video preload="metadata" controls playsinline src="'+esc(src)+'"></video>';
+const button=(label,call,on=false)=>'<button class="'+(on?'on':'')+'" onclick="'+call+'">'+esc(label)+'</button>';
+const cutTitle=c=>c.state==='accepted'?'已验收后期版':c.state==='outdated'?'旧剪辑':c.partial?'阶段预览':'完整短片';
+const label=c=>cutTitle(c)+' · '+stamp(Math.round(c.seconds))+' · '+c.name;
+function projectCut(index){
+ const c=data.cuts[index],stage=$('work');
+ if(!c){stage.innerHTML='<div class="empty">还未导出。可先在分镜中查看已有素材。</div>';return}
+ stage.innerHTML='<div class="line wrap"><span class="tag">'+cutTitle(c)+' · '+stamp(Math.round(c.seconds))+' · '+c.chapters.length+' 段</span>'+(c.desk?'<a class="tag" href="'+esc(c.desk)+'">逐帧核对</a>':'')+(data.cuts.length>1?'<select aria-label="切换剪辑" id="versions">'+data.cuts.map((cut,j)=>'<option value="'+j+'" '+(j===index?'selected':'')+'>'+esc(label(cut))+'</option>').join('')+'</select>':'')+'</div><div class="theatre"><video id="projector" controls playsinline '+(c.poster?'poster="'+esc(c.poster)+'"':'')+' preload="metadata" src="'+esc(c.src)+'"></video><div class="chapters" id="chapters"></div></div>';
+ const player=$('projector'),timeline=$('chapters');
+ if($('versions'))$('versions').onchange=e=>projectCut(+e.target.value);
+ const buttons=c.chapters.map((ch,j)=>{
+  const b=document.createElement('button'),r=rows.find(x=>x.id===ch.id);
+  b.innerHTML='<time>'+stamp(ch.start)+'</time><span>'+esc(r?.beat||ch.id)+'</span>';
+  b.onclick=()=>{player.currentTime=ch.start;player.play().catch(()=>{})};
+  timeline.appendChild(b);
+  return b;
+ });
+ let last=-1;
+ function show(){
+  let j=0;while(j+1<buttons.length&&c.chapters[j+1].start<=player.currentTime+.001)j++;
+  if(j===last||!buttons[j])return;
+  buttons[last]?.classList.remove('here');buttons[j].classList.add('here');last=j;
+  const delta=buttons[j].getBoundingClientRect().top-timeline.getBoundingClientRect().top;
+  if(delta<0||delta+buttons[j].offsetHeight>timeline.clientHeight)timeline.scrollTop+=delta;
+ }
+ player.addEventListener('timeupdate',show);show();
+ if(c.captions.length&&window.VTTCue){
+  const track=player.addTextTrack('subtitles','中文','zh');
+  for(const [a,b,s] of c.captions)track.addCue(new VTTCue(a,b,s));track.mode='showing';
+ }
+}
+function display(t=tab,n=index){
+ tab=t;index=n;const r=rows[n],stage=$('work'),rail=$('rail');
+ $('tabs').innerHTML=['分镜','参考资产','决策记录','成片','剧本试读'].map((s,i)=>button(s,'display('+i+')',t===i)).join('');
+ rail.hidden=!!t;rail.style.display=t?'none':'';stage.className=t?'full':'';
+ if(t===1){stage.innerHTML=castBook();return}
+ if(t===4){stage.innerHTML=drama();return}
+ if(t===2){stage.innerHTML=data.notes.map(e=>'<div class="tile"><span class="tag">'+esc(e.clip)+' · '+esc(e.op)+'</span><p>'+esc(e.note)+'</p><p class="muted">'+esc(Array.isArray(e.evidence)?e.evidence.map(x=>x.take).join(' → ')+'　'+(e.outcome||''):(e.evidence||''))+'</p></div>').join('')||'<div class="empty">还没有选片或修改记录。</div>';return}
+ if(t===3){projectCut(0);return}
+ rail.innerHTML=rows.map((x,i)=>'<button id="row'+i+'" class="'+(n===i?'current':'')+'" onclick="display(0,'+i+')"><small>'+num(i+1)+' &nbsp; '+stamp(x.begin)+' &nbsp; '+x.shots.length+' 镜 '+(x.takes.some(t=>t.chosen)?' · 已选':x.takes.length?' · 有素材':'')+'</small><span>'+esc(x.beat)+'</span></button>').join('');
+ if(!r){stage.innerHTML='尚未编排分镜';return}
+ $('row'+n).scrollIntoView({block:'nearest',inline:'nearest'});
+ const take=r.takes.find(x=>x.chosen)||r.takes.filter(x=>x.match).at(-1)||r.takes.at(-1), lead=r.images.find(k=>assets[k].src);
+ const main=take?.media?video(take.media):take?.frames?'<img class="still" style="height:auto;aspect-ratio:auto" src="'+esc(take.frames)+'">':lead?'<img class="still" src="'+esc(assets[lead].src)+'">':'';
+ let off=0;const shots=r.shots.map((s,j)=>{const range=off;off+=s.s;return '<div class="shots"><time>+'+range+'s</time><div><p>'+esc(s.view)+'</p>'+[s.land_on,s.camera,s.fx,s.cut_on].filter(Boolean).map(v=>'<div class="muted">'+esc(v)+'</div>').join('')+(r.coverage?'<small>'+esc(Object.entries(r.coverage[j].refs).map(([k,v])=>k+' → '+v.join(' + ')).concat(r.coverage[j].frame?[r.coverage[j].frame.use+' → '+r.coverage[j].frame.image]:[]).join(' / '))+'</small>':'')+(s.lines||[]).map(l=>'<p><b>'+esc(assets[l[0]].name)+'</b>　'+esc(l[1])+'</p>').join('')+'</div></div>'}).join('');
+ stage.innerHTML='<div class="line"><span class="tag">'+num(n+1)+' / '+rows.length+'　 '+r.seconds+' s</span><nav>'+(n?button('上一段','display(0,'+(n-1)+')'):'')+(n<rows.length-1?button('下一段','display(0,'+(n+1)+')'):'')+'</nav></div><h2>'+esc(r.beat)+'</h2><div class="'+(main?'stage':'')+'">'+(main?'<figure>'+main+'<figcaption>'+(take?(take.chosen?'已选素材':'候选素材')+' · '+take.facts.duration+' s':'参考图 · 尚未拍摄')+'</figcaption></figure>':'')+'<div>'+(r.dialogue.map(([j,k,w])=>'<div class="mono">'+esc(assets[k].name)+'　/　镜 '+j+'</div><blockquote>'+esc(w)+'</blockquote>').join('')||'<p>无对白</p>')+'</div></div>'+
+ r.takes.map(x=>'<details><summary>实拍 · '+esc(x.name)+(x.chosen?' · 已选':'')+(x.match?'':' · 与现计划不同')+'</summary>'+(x.media?video(x.media):'')+(x.readback.length?'<p><b>疑似念出提示词，请听原声　'+esc(x.readback.join(' / '))+'</b></p>':'')+(x.observed?'<p>参考转写　'+(x.observed.vad?.length===0 && x.observed.text ? '未检出语音活动，转写待听审' : esc(x.observed.text??'未转写'))+'</p><p>疑似切点（秒）　'+esc((x.observed.possible_cuts||[]).join(', ')||'未检出')+'</p>':'')+'<pre>'+esc(x.prompt)+'</pre></details>').join('')+
+ (r.intent?'<details><summary>导演意图</summary><p>'+esc(r.intent)+'</p></details>':'')+'<details open><summary>机位与动作</summary><div class="wrap">'+shots+'</div><p class="muted">'+esc(r.sound)+'</p></details><details><summary>本段参考图与音色</summary>'+gallery(r.images)+Object.entries(r.voices).map(([k,v])=>'<p>'+esc(k)+' → '+esc(v)+'</p>').join('')+'</details><details><summary>H3 提示词 · 当前计划</summary><pre>'+esc(r.prompt)+'</pre></details>';
+}
+function openTab(){
+ const key=location.hash.slice(1);
+ const dest={story:4,assets:1,decisions:2,cut:3,shots:0};
+ const shot=key.startsWith('clip=')?rows.findIndex(r=>r.id===key.slice(5)):-1;
+ if(shot>=0){display(0,shot);return}
+ display(Object.prototype.hasOwnProperty.call(dest,key)?dest[key]:(data.cuts.length?3:0));
+}
+openTab();window.addEventListener('hashchange',openTab);window.addEventListener('keydown',e=>{if(!tab&&e.target===document.body&&['ArrowLeft','ArrowRight'].includes(e.key)){display(0,Math.max(0,Math.min(rows.length-1,index+(e.key==='ArrowRight'?1:-1))))}});
+</script></html>

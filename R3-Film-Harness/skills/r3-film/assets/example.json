@@ -1,0 +1,35 @@
+{
+  "title": "雨停的那一刻",
+  "target": 9,
+  "style": "Rich cel animation with cobalt shadows, warm copper reflections and subtle facial acting. Clean full frame.",
+  "assets": {
+    "yan": {
+      "kind": "cast",
+      "look": "an adult Chinese bicycle courier with a black bob, yellow raincoat and green canvas bag",
+      "voice": "a bright, slightly breathless adult female Mandarin voice",
+      "prompt": "原创二维动画电影，雨后街头，成年女邮差，黑色短发，柠檬黄雨衣和绿色帆布包，中近景三分侧脸，柔和暮光，蓝色阴影，铜色反光。单人单幅，干净无字。",
+      "seed": 51019
+    },
+    "shop": {
+      "kind": "set",
+      "look": "a small closed bicycle shop with a blue roller shutter and a brass service bell on the sill",
+      "prompt": "原创二维动画电影空镜，一间打烊的修车铺，蓝色卷闸门，窗台上的小铜铃，雨后积水里映出橙色路灯。无人，满幅，无字。",
+      "seed": 78019
+    }
+  },
+  "clips": [
+    {
+      "id": "c01",
+      "seed": 12347,
+      "beat": "打烊的店里，铃声回应了她。",
+      "intent": "A courier is about to give up when a bell rings behind the closed door.",
+      "setup": "Rainy storefront, courier and bell, three camera setups.",
+      "sound": "Soft dripping water, one distinct metallic ring, then the rustle of the raincoat.",
+      "shots": [
+        {"s": 4, "view": "Medium profile of @yan at the blue shutter of @shop, hand already on her bicycle. She starts to turn away.", "lines": [["yan", "师傅，车我明天再来取吧。", "resigned, almost to herself"]]},
+        {"s": 2, "view": "a tight insert of the brass bell in @shop jumping on the sill with a sharp ring."},
+        {"s": 3, "view": "a close-up of @yan. Her chin comes up and a smile forms as she turns back."}
+      ]
+    }
+  ]
+}

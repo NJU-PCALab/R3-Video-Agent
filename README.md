@@ -2,9 +2,66 @@
 
 **Revise, Replan, Remember: An Agentic Harness for Self-Improving Long-Form Audiovisual Storytelling**
 
-[Technical Report](docs/R3_VideoAgent.pdf) · [Project Page](https://chenzhaonju.github.io/R3Agent/) · [R³ Film Studio](R³_Film_Studio/README.md) · [Quick start](R³_Film_Studio/README.md#open-the-studio)
+[Technical report](https://arxiv.org/html/2612.21802) · [PDF](docs/R3_VideoAgent.pdf) · [Project page](https://chenzhaonju.github.io/R3Agent/) · [Choose a version](#choose-a-version) · [Install the latest Harness](R3-Film-Harness/README.md#install)
 
-## New · R³ Film Studio
+## [▶ Watch the R³ Film Harness demo · 02:59](https://chenzhaonju.github.io/R3Agent/#demo)
+
+[![Play the R³ Film Harness trailer for 一物一相思, featuring the five short films about the leaves, incense, sword, brush and mirror](docs/film-harness.jpg)](https://chenzhaonju.github.io/R3Agent/#demo)
+
+**一物一相思 · Five Tokens of Love** follows five objects through five stories. The trailer moves from the finished scenes into the decisions behind them, from character references and camera placement to the choice between two takes. [Download the original trailer (MP4)](https://github.com/ChenzhaoNju/R3Agent/releases/download/film-harness/R3-Film-Harness.mp4)
+
+| Watch the full film | The story | Runtime |
+| --- | --- | ---: |
+| [01　两片红叶 · Two Red Leaves](https://chenzhaonju.github.io/R3Agent/#story-red-leaves) | On their wedding night, the bride admits she loves someone else. The groom is relieved. | 03:25 |
+| [02　一缕御香 · Imperial Incense](https://chenzhaonju.github.io/R3Agent/#story-incense) | A father recognizes the scent of an imperial gift on a young man’s sleeve. | 03:21 |
+| [03　一柄旧剑 · The Old Sword](https://chenzhaonju.github.io/R3Agent/#story-old-sword) | A-Ning sets a place for her husband. The envoy at her door has come for his sword. | 03:40 |
+| [04　一支眉笔 · The Brow Brush](https://chenzhaonju.github.io/R3Agent/#story-brow-brush) | For seventeen nights, she leaves one eyebrow unfinished, waiting for him to draw it. | 03:09 |
+| [05　半面铜镜 · Half a Bronze Mirror](https://chenzhaonju.github.io/R3Agent/#story-bronze-mirror) | War separates two lovers. Each keeps half a mirror and a promise to meet again. | 04:03 |
+
+## Choose a version
+
+All three versions use feedback from generated footage to shape what gets filmed next. Each has its own entry point and setup. **For a new film in Codex, start with R³ Film Harness.**
+
+| Version | Choose it when you want to… | Start here |
+| --- | --- | --- |
+| **1 · R³ Video Agent** · original research release | Study the [technical report](docs/R3_VideoAgent.pdf), run the command-line pipeline and inspect shot decisions and memory. | [Original CLI guide](#command-line-harness) · [Source](lite/) |
+| **2 · R³ Film Studio** · visual application | Work in a local browser, direct scenes step by step or run automatic production, then edit on a timeline. | [Open the Studio](R³_Film_Studio/README.md#open-the-studio) · [Interface](#r³-film-studio) |
+| **3 · R³ Film Harness** · latest | Direct a film in a Codex conversation, review batches of takes and return to a saved production for revisions. | [Install](R3-Film-Harness/README.md#install) · [Source](R3-Film-Harness/) · [Design](R3-Film-Harness/DESIGN.md) |
+
+## R³ Film Harness
+
+Give the director a brief, a running time, a language and a stopping point. Codex develops the script and plans the coverage. Python tools prepare the references, track each request and record which takes made the cut. The production folder keeps the evidence for each decision.
+
+- **Revise** a take when the action, dialogue or sound misses its mark. Check the new cut against the shots on either side.
+- **Replan** future shots around what the audience has already seen and heard. Preserve the footage that works.
+- **Remember** what changed and whether it helped. A failed repair can be just as useful as a successful one.
+
+### Try a storyboard offline
+
+With Python 3.10+ on macOS or Linux, run this from the repository root. The sample uses the standard library and needs no model weights, API keys or GPU.
+
+```sh
+cd R3-Film-Harness
+F="$PWD/skills/r3-film/scripts/film.py"
+D="$(mktemp -d)/courier"
+python3 -B "$F" "$D" init
+python3 -B "$F" "$D" plan
+printf '%s\n' "$D/board.html"
+```
+
+Open the printed path in your browser. In the nine-second scene, a bicycle courier pauses outside a closed shop. Look for the cut to the bell at four seconds and the reaction at six. Change the second shot in `film.json` and rerun `plan` to see the new board.
+
+### Direct your own film
+
+From the same `R3-Film-Harness` directory, run `python3 install.py` to link the skill, then start a fresh Codex conversation. For example, try this brief.
+
+> $r3-film Plan a 60-second drama in Mandarin. A watchmaker recognizes a watch he buried with his father. Keep the action in one shop. Show me the script, dialogue and storyboard before rendering.
+
+The installer links the skill only. Rendering uses a separately provisioned Linux GPU host with Qwen Image, MiniMax H3 Ref2VA and the Pika six-step adapter. Directing and review require an active Codex session. Keep each production outside the checkout so you can resume it after updating the code.
+
+[Renderer setup](R3-Film-Harness/skills/r3-film/references/renderer.md) · [Remote GPU](R3-Film-Harness/skills/r3-film/references/remote.md) · [Review takes](R3-Film-Harness/skills/r3-film/references/cycle.md) · [Edit and mix](R3-Film-Harness/skills/r3-film/references/post.md) · [Resume a project](R3-Film-Harness/README.md#resume-a-project)
+
+## R³ Film Studio
 
 [R³ Film Studio](R³_Film_Studio/) brings the Agent into a browser workspace. Start with a story idea or a screenplay, follow production clip by clip and edit the finished film. The Studio package includes its own Agent, local model workers and a timeline editor.
 
@@ -20,11 +77,11 @@
 
 **Run it on your own machine.** Image, voice and video generation use local workers. Bring your own cloud API keys for writing, casting and review. You can try the Chinese-language interface and save a draft before installing the GPU models.
 
-[Install Film Studio](R³_Film_Studio/README.md#open-the-studio) · [Set up GPU workers](R³_Film_Studio/docs/runtime.md) · [Browse the code](R³_Film_Studio/)
+[Studio demo (MP4)](https://github.com/ChenzhaoNju/R3Agent/releases/download/film-studio-demo/Film-Studio-Demo-v5.mp4) · [Install Film Studio](R³_Film_Studio/README.md#open-the-studio) · [Set up GPU workers](R³_Film_Studio/docs/runtime.md) · [Browse the code](R³_Film_Studio/)
 
 ## Command-line harness
 
-The sections below cover the standalone harness at the repository root. Film Studio has a [separate setup guide](R³_Film_Studio/README.md).
+This is the **original research release** described in the [technical report](docs/R3_VideoAgent.pdf). Run the following commands from the repository root. The [Codex skill](R3-Film-Harness/README.md) and [visual application](R³_Film_Studio/README.md) have separate instructions.
 
 Give the harness a story, a cast with stable identities, a language and a duration window. It drafts and reviews the screenplay, prepares a shot plan, generates reference assets, then produces and reviews one audiovisual shot at a time. The main outputs are a film with its native soundtrack, an ordered record of the selected takes and a report with unresolved review findings.
 
@@ -32,7 +89,7 @@ Give the harness a story, a cast with stable identities, a language and a durati
 
 The harness uses feedback from generated audio and video to guide production shot by shot. **Revise** adjusts the prompt, references, or duration before regenerating the current shot. **Replan** updates upcoming shots based on the selected sequence. **Remember** records interventions and their outcomes so relevant experience can guide later shots in the same story.
 
-## How the harness makes a film
+### How the harness makes a film
 
 1. **Plan the story.** The screenwriter and editor check the event order, character motivations, dialogue and ending. The director expands scenes into ordered shots with a duration, speaker assignments, reference requirements and physical render directions. Admission checks cover the frame budget, executable shot fields and registered asset IDs. Chinese and English dialogue are supported.
 2. **Build the cast and assets.** A canonical image identifies a character. A change of life stage can use an edit of that image. Each edit binds its parent checksum and uses an independently derived, reproducible seed. Age edits include face conditioning, natural texture review and a limited candidate budget. Speaking characters use a designed calibration voice and can use isolated voice references for cloning. The ASR worker hears the waveform without the expected transcript.
@@ -49,7 +106,7 @@ The harness uses feedback from generated audio and video to guide production sho
 | Replanning and experience | `lite/completion_plan.py`, `lite/completion_memory.py`, `lite/memory.py` |
 | Provider requests, media workers and assembly | `lite/providers.py`, `lite/media.py`, `lite/audio_assets.py`, `backend/`, `tools/` |
 
-## 1. Install the controller
+### 1. Install the controller
 
 Use Linux with Python 3.11, FFmpeg and FFprobe on the same PATH. FFmpeg needs H.264, AAC and PCM support. Local generation requires a CUDA installation and a GPU compatible with the selected models. The default H3 profile requires FlashAttention 3. The controller, image, speech, music and video libraries need different dependency sets. Install the worker environments separately.
 
@@ -66,7 +123,7 @@ python -m pip install -r requirements.txt
 python -B -m unittest discover -s tests
 ```
 
-## 2. Install the local models
+### 2. Install the local models
 
 `tools/configure.py` uses the following layout. Model IDs and public source revisions for the audio models are also listed in [model_sources.json](examples/model_sources.json).
 
@@ -131,7 +188,7 @@ Use `envs/audio` for both local TTS and music. Follow the pinned ACE-Step checko
 
 **Generation settings.** Qwen uses bfloat16 with 40 steps and true CFG 1.0 for ordinary images. Age edits verify their parent, use face conditioning where available, and use true CFG 2.15 for younger/older or 2.65 for elderly. Voice design and cloning use bfloat16, SDPA and a maximum of 1,024 new tokens. Music uses the turbo model with eight steps and explicit cues. The H3 `balanced` YAML stores 50 base steps. The effective config resolves each active partition to `pdd8_exact` with **8 evaluations**, FlashAttention 3, video/audio shifts 12/3 and CFG 1.0. The sampling canvas is 1344×768 in landscape. The presentation step enforces the requested aspect and a 24 fps ledger. See the [H3 model implementation notes](https://github.com/modelscope/DiffSynth-Studio/blob/main/docs/en/Model_Details/MiniMax-H3.md).
 
-## 3. Bring your own reviewer APIs
+### 3. Bring your own reviewer APIs
 
 The text planner/decision model and silent visual reviewer use OpenAI-compatible chat completions. Set two base URLs (through `/v1` where required) and two API keys. The harness appends `/chat/completions`. Configure the actual deployment IDs in `text_route.model` and `doubao_route.model`. The provider must support the content and JSON request fields used by its role. The planner uses low reasoning effort. The visual reviewer receives a sequence of images.
 
@@ -146,7 +203,7 @@ The audio/audiovisual reviewer uses Gemini `generateContent` with inline media. 
 
 The two URLs and their keys plus the Gemini URL and key are deployment settings. The repo contains no configured service account. Paid calls receive story text and the relevant media for their role. Store runtime directories, original requests, model responses and generated media privately.
 
-## 4. Configure and run
+### 4. Configure and run
 
 ```bash
 cd "$REPO"
@@ -172,7 +229,7 @@ Setup initializes shared request timers for the text, visual and audiovisual rev
 
 `--profile short` targets 225 seconds in a 150–300 second window. `--profile long` targets 600 seconds in a 570–630 second window and permits a 32,768-token director reply. Both support `16:9` and `9:16`, with GPU IDs 0 or 1. The default audio probe runs voice design, voice cloning and an eight-second instrumental cue, even for a story without music. With hosted audio, these are real provider calls. Preflight reuses evidence only when it matches the current audio setup; after changing that setup, run the probe again. Changing only a text-review setting does not require new audio. Use the same `--install` for jobs sharing a card so the local workers use the same lock. Use a new workspace for each story.
 
-## 5. Review, stop and resume
+### 5. Review, stop and resume
 
 ```bash
 python -m lite status --run "$STORY_WORK/runs/film"
@@ -184,7 +241,7 @@ From the story workspace, create `runs/film/STOP` to request a cooperative stop.
 
 Inspect `delivery/final.mp4`, `delivery/technical.json` and `report.json` inside the run directory. The `selected` entries in `state.json` link the chosen shots to their media and reviews. A missing report or pending state means delivery is incomplete.
 
-## Hosted media adapters
+### Hosted media adapters
 
 Local generation is the default. The [media worker interface](docs/media-adapters.md) lets an installation substitute its own executable for **image, audio or video**, independently of the other two. The same selection, review and delivery logic consumes the resulting media. Each hosted model has different reference, duration and native-audio capabilities. A registered adapter must implement the capabilities needed by its story.
 

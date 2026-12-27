@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R³ Film Harness · 逐帧核对</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--fg:#f1f1e9;--muted:#aab3af;--rule:#333b3b;--hi:#e0fa9a;--blue:#91ccf0;--warm:#ffbe87;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{font:14px/1.55 system-ui,"PingFang SC","Noto Sans SC",sans-serif;color:var(--fg);margin:0;background:#101314}
+main{width:min(96%,1610px);margin:auto;padding:0 12px 52px}
+header,.row,nav,.hero,.tools,.meta,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid var(--rule);letter-spacing:.01em}.brand{font:bold 23px/1 Georgia,serif;color:#0f1615;background:var(--hi);padding:7px 8px;border-radius:8px}
+.mono,time,small,kbd{font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,38px);letter-spacing:-.04em;line-height:1.2;overflow-wrap:anywhere}h2{font-size:17px;font-weight:580}h3{font-size:14px}small,.mute{color:var(--muted)}
+.row,.tools,nav,.labels{justify-content:flex-start;flex-wrap:wrap}.small{font-size:12px}
+#version{color:var(--hi);font:13px var(--mono)}.hero{margin:23px 0;flex-wrap:wrap}
+button,input{font:inherit;border-radius:7px;border:1px solid #3b4242;background:#202525;color:var(--fg);padding:7px 12px}
+button{cursor:pointer;white-space:nowrap}button:hover,button:focus-visible,button.on{color:var(--hi);border-color:var(--hi)}button:disabled{opacity:.38;cursor:default}
+button.primary{background:var(--hi);color:#0e1911;font-weight:600}input{padding:8px 12px;min-width:0;width:232px;background:#15191a}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px}
+.plate{overflow:hidden;background:#191e1f;border:1px solid var(--rule);border-radius:13px;min-width:0}
+.meta{padding:11px 15px}.meta time{color:var(--hi)}.alt time{color:var(--blue)}
+ video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#040606;max-height:53vh}
+.tools{padding:10px 14px;gap:7px}.tools button{padding:6px 11px}#playpos{margin-left:auto}
+.alt{display:flex;flex-direction:column}.alt video{max-height:38vh}
+#quote{margin-top:auto;padding:12px 16px 16px;border-top:1px solid var(--rule);background:#1d2223}
+#lines{font-size:clamp(16px,1.3vw,20px);margin:5px 0 0;letter-spacing:.02em;overflow-wrap:anywhere}
+#lines b{color:var(--blue);font:13px var(--mono);margin-right:8px}
+.trackWrap{margin:18px 0;padding:15px 18px}#track{position:relative;display:flex;height:47px;align-items:stretch;margin:13px 0 4px;background:#131717;gap:0}
+#track button{position:relative;border-radius:4px;border:0;border-right:2px solid #15191a;flex-basis:0;min-width:0;padding:0;overflow:hidden;background:#303737;color:#c6ceca;font:12px var(--mono)}
+#track button:nth-child(odd){background:#3b4443}#track button.marked{background:#394b33;color:var(--hi);box-shadow:inset 0 0 0 1px #b9d37e}
+#track button:hover{background:#545e5a}#track button i{position:absolute;top:0;bottom:0;width:1px;background:#94c4df77}#track button i.join{background:var(--warm);width:2px}
+#cursor{position:absolute;top:-5px;bottom:-4px;width:2px;background:var(--hi);pointer-events:none;box-shadow:0 0 2px #000}
+#cursor:before{content:'';position:absolute;left:-4px;top:-1px;border-top:6px solid var(--hi);border-left:5px solid transparent;border-right:5px solid transparent}
+#scrub{display:block;appearance:none;height:14px;padding:0;width:100%;margin:2px 0;cursor:ew-resize;border:0;background:transparent}#scrub::-webkit-slider-thumb{appearance:none;border-radius:1px;width:20px;height:4px;background:var(--hi)}
+.labels{gap:7px 16px;color:var(--muted);font-size:12px}.labels i{display:inline-block;vertical-align:middle;width:8px;height:8px;margin-right:6px;background:var(--blue);border-radius:2px}
+.labels i.w{background:var(--warm)}.labels i.g{background:var(--hi)}#join{color:var(--warm)}
+nav{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px}nav button{padding:7px 15px;background:transparent;border:1px solid transparent;color:var(--muted)}
+nav .on{background:#252c24;border-color:transparent}nav small{margin-left:auto}
+#detail{padding:17px 19px;min-height:132px;overflow-wrap:anywhere}#detail h3{color:var(--blue);margin-bottom:6px}#detail p{margin:6px 0}
+#detail .row{margin:8px 0;gap:8px}
+#detail button{font:12px/1.6 var(--mono);max-width:100%;white-space:normal;text-align:left}
+#detail p span{color:var(--warm)}#detail b{color:var(--hi)}
+#detail pre{font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#ecede6}
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.warn{color:var(--warm)}.foot{font-size:13px;color:var(--muted);padding:14px 2px}
+#results{display:flex;flex-wrap:wrap;gap:8px}#results:not(:empty){padding:0 0 18px}#results button{overflow:hidden;max-width:100%;text-overflow:ellipsis}
+#message:not(:empty){padding-bottom:14px;color:var(--warm)}.file{overflow-wrap:anywhere;font:12px var(--mono);color:var(--muted)}
+@media(max-width:980px){.grid{gap:10px;grid-template-columns:1.25fr 1fr}.tools button{padding:5px 7px}#playpos,nav small{display:none}.trackWrap{padding:12px}.meta{gap:5px;flex-wrap:wrap}}
+@media(max-width:760px){main{padding:0 8px 30px;width:98%}header{height:57px}header small,#playsize,.large{display:none}.hero{margin:16px 0}.hero form{width:100%;display:flex;gap:4px}.hero input{flex:1;width:auto}.grid,.report{grid-template-columns:1fr}.alt{display:grid;grid-template-columns:1fr 1fr}.alt video{align-self:center}.alt .meta,.alt .tools{grid-column:1/-1}.alt .tools{order:5}.alt #quote{padding:8px;margin:0;border-top:0}#lines{font-size:14px}#track button{font-size:10px}#track button i{opacity:.55}.tools{padding:9px}.meta{padding:9px 12px}#detail{padding:12px 13px}.labels{font-size:11px;gap:6px 12px}.trackWrap{margin:11px 0}nav button{padding:6px 10px}}
+</style></head>
+<body>
+<main>
+<header><div class="row"><span class="brand">R³</span><strong>Film</strong><span class="mute">/</span> 逐帧核对</div>
+<div class="row"><small id="playsize"></small><span id="version"></span></div></header>
+<div class="hero"><h1 id="name"></h1>
+<form id="find"><input id="query" type="search" aria-label="搜索计划对白、片段或原图" placeholder="台词、资产、01:15 或 1806f"><button>定位</button></form></div>
+<div id="results"></div><div id="message" role="status"></div>
+<div class="grid">
+<div class="plate">
+<div class="meta"><h2 id="finalTitle">成片</h2><time id="finalTime"></time></div>
+<video id="final" controls playsinline preload="auto"></video>
+<div class="tools"><button id="prevClip">上一段</button><button id="back" aria-label="上一帧">←</button><button id="forward" aria-label="下一帧">→</button><button id="nextClip">下一段</button>
+<button id="listen" class="primary">回看前后</button><small id="playpos"></small></div>
+</div>
+<div class="plate alt">
+<div class="meta"><h2 id="origTitle">原片</h2><time id="srcTime"></time></div>
+<video id="native" controls playsinline preload="auto"></video>
+<div class="tools"><button id="match">对齐成片</button><button id="origPlay">原声前后</button><small id="place"></small></div>
+<div id="quote"><small>该段计划对白 · 不代表实录</small><div id="lines"></div></div>
+</div>
+</div>
+<div class="plate trackWrap">
+<div class="meta" style="padding:0"><h2>时间线</h2><span class="small" id="join"></span><small id="trackStats"></small></div>
+<div id="track"></div>
+<input id="scrub" aria-label="成片帧" type="range" min="0" value="0">
+<div class="labels"><span><i class="g"></i>成片位置</span><span><i></i>保留的画面变化候选</span><span><i class="w"></i>片内重新拼接</span><span class="large">用左右方向键逐帧查看，暂停后原片自动对齐</span></div>
+</div>
+<nav id="tabs"><button data-tab="source" class="on">剪点与原帧</button><button data-tab="prompt">H3 实际请求</button><button data-tab="audio">原声核对</button><button data-tab="scan">全片检查</button><small id="sourceId"></small></nav>
+<div id="detail" class="plate"></div>
+<p class="foot">本页是生成时的离线快照，全部帧号从 0 开始。切点、语音活动和词时标只提供线索。检查动作、说话人和口型时，请回放前后画面与原声。</p>
+</main>
+<script>
+'use strict';
+const d=/*REEL*/, $=k=>document.getElementById(k), film=$('final'), src=$('native'), fps=d.clock, rows=d.clips;
+const fmt=n=>String(n).padStart(2,'0'), stamp=f=>fmt(Math.floor(f/(fps*60)))+':'+fmt(Math.floor(f/fps)%60)+'.'+String(Math.ceil(1000*(f%fps)/fps)).padStart(3,'0');
+const txt=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const trim=(n,a,b)=>Math.max(a,Math.min(b,n)), cur=(video,n)=>trim(Math.floor(video.currentTime*fps+.0001),0,n-1);
+const cue=(f,label,t='go')=>'<button data-'+t+'="'+f+'">'+txt(label)+'</button>';
+let current=-1, selected=0, nativeFrame=0, activeTab='source', stopAt=0, watcher=0;
+$('name').textContent=d.title;document.title=d.title+' · 逐帧核对';
+$('playsize').textContent=rows.length+' 段   ·   '+d.frames+' 帧   ·   '+fps+' fps';
+$('version').textContent=d.name;
+$('finalTitle').textContent=d.partial?'阶段预览':'成片';
+$('scrub').max=d.frames-1;
+film.src=d.source;
+const invalid=rows.filter(r=>r.error), changed=rows.filter(r=>r.changed_inputs?.length);
+const warn=[d.partial?'这是阶段预览':'',invalid.length?'部分原片无法核验':'',changed.length?'部分生成输入与当前计划不同':'',Object.keys(d.difference).length?'选片或顺序已变化，本页仍显示此导出':''].filter(Boolean);
+$('message').textContent=warn.join(' · ');
+const track=$('track');
+let retained=0,skips=0;
+rows.forEach((r,j)=>{
+ const b=document.createElement('button');b.textContent=rows.length<=25?String(j+1).padStart(2,'0'):'';
+ b.style.flexGrow=r.end-r.start;b.title=r.id+' · '+stamp(r.start);b.setAttribute('aria-label',b.title);b.onclick=()=>go(r.start);
+ const mark=(n,type)=>{const i=document.createElement('i');i.className=type;i.style.left=(n-r.start)/(r.end-r.start)*100+'%';b.append(i)};
+ for(const t of r.cut_frames||[]){retained++;mark(t,'')}
+ for(const [l] of r.spans.slice(1)){skips++;mark(l,'join')}
+ track.append(b);
+});
+const cursor=document.createElement('div');cursor.id='cursor';track.append(cursor);
+$('trackStats').textContent='段间 '+(rows.length-1)+' · 段内变化 '+retained+' · 重接 '+skips;
+function go(n){
+ film.pause();src.pause();stopAt=0;
+ n=trim(Math.floor(n),0,d.frames-1);
+ film.currentTime=(n+.15)/fps;
+ sync(n,true);
+}
+function sourceAt(n,play=false){
+ if(!rows[current]?.media)return;
+ film.pause();src.pause();src.currentTime=(n+.2)/fps;
+ if(play)src.play().catch(()=>{$('place').textContent='请点原片播放'});
+}
+function sync(n,align){
+ const j=rows.findIndex(r=>n>=r.start&&n<r.end);if(j<0)return;
+ const r=rows[j], previous=current, fresh=j!==previous;
+ selected=n;current=j;
+ const [l,u,a,b]=r.spans.find(([l,u])=>l<=n&&n<u);
+ nativeFrame=a+n-l;
+ $('finalTime').textContent=stamp(n)+'　'+n+'f';
+ $('scrub').value=n;cursor.style.left=(100*(n+.5)/d.frames)+'%';
+ $('playpos').textContent='共 '+(d.frames/fps).toFixed(2)+' s';
+ $('prevClip').disabled=!j;$('nextClip').disabled=j===rows.length-1;
+ if(fresh){
+  if(previous>=0)track.children[previous].classList.remove('marked');
+  track.children[j].classList.add('marked');
+  $('origTitle').textContent='原片 · '+r.id;
+  $('sourceId').textContent=r.take;
+  $('lines').innerHTML=(r.planned||[]).map(([shot,who,line])=>'<div><b>'+txt(who)+'</b>'+txt(line)+'</div>').join('')||(r.error?'原片未验证':'无计划对白');
+  for(const id of ['match','origPlay'])$(id).disabled=!!r.error;
+  src.pause();
+  if(r.media)src.src=r.media;else{src.removeAttribute('src');src.load();$('srcTime').textContent='无法核验'}
+  $('join').textContent=r.spans.length>1?'删除后重接于 '+r.spans[1][0]+'f':'';
+  panel();
+ }
+ if((align||fresh)&&r.media){src.currentTime=(nativeFrame+.2)/fps;nativeClock()}
+}
+function nativeClock(){
+ const r=rows[current];if(!r?.media)return;
+ const x=cur(src,r.source_frames), range=r.spans.find(([l,u,a,b])=>x>=a&&x<b);
+ $('srcTime').textContent=stamp(x)+'　'+x+'f';
+ $('place').textContent=!range?'未入剪':(x===nativeFrame?'已对齐':'对应成片 '+(range[0]+x-range[2])+'f');
+}
+
+function panel(){
+ const r=rows[current];if(!r)return;
+ let body='';
+ if(activeTab==='scan'){
+  const native=rows.reduce((a,b)=>a+(b.possible_cuts?.length||0),0);
+  body='<div class="report"><div><h3>导出核对</h3><p>'+(warn.length?txt(warn.join(' · ')):'选片、原片和请求与已核对的记录一致')+'</p>'+
+   '<p>'+(d.scan?'已解码 '+d.scan.decoded+' 帧 · 视频 '+d.scan.duration_s.video.toFixed(3)+' s · 音频 '+d.scan.duration_s.audio.toFixed(3)+' s':'未执行全片解码检查')+'</p>'+
+   '<p>原片画面变化候选 '+native+' 处 · 保留 '+retained+' 处 · 未知 '+rows.filter(v=>!v.possible_cuts).length+' 段</p><div class="file">SHA-256　'+txt(d.media_sha256)+'</div>'+
+   (d.review_first?.length?'<h3>建议先回放</h3><div class="row">'+d.review_first.map(e=>cue(e.frame,({voice_edge:'人声剪点',rejoin:'删段重接',quiet_over_voice:'人声区间静默',black:'黑场',freeze:'静止',silence:'静默'})[e.why]+' '+stamp(e.frame))).join('')+'</div>':'')+
+   (Object.keys(d.difference).length?'<pre>'+txt(JSON.stringify(d.difference,null,2))+'</pre>':'')+
+   '</div><div><h3>回放提示</h3><p class="mute">静默、黑场或静止都可能是有意安排，请结合上下文判断。</p><div class="row">'+
+   (d.scan?d.scan.attention.map(e=>cue(e.start,({silence:'静默',black:'黑场',freeze:'静止'})[e.kind]+' '+stamp(e.start)+' · '+((e.end-e.start)/fps).toFixed(2)+'s')).join('')||'没有达到提示阈值的区间':'可在 audit 中加入 --scan 生成定位点')+
+   '</div></div></div>';
+ }else if(r.error)body='<p class="warn">原片或请求未能核验，仍可观看已导出视频。</p>';
+ else if(activeTab==='prompt'){
+  body='<div class="file">请求摘要　'+txt(r.request)+'</div><p>图像　'+txt(r.images.join(' / ')||'无')+'　　 音色　'+txt(Object.entries(r.voices).map(v=>v.join(' → ')).join(' / ')||'无')+'</p><pre>'+txt(r.prompt)+'</pre>';
+ }else if(activeTab==='audio'){
+  const kinds={word_cut:'剪点穿过词窗',speech_cut:'剪点穿过语音活动',word_removed:'整段词窗被删',speech_removed:'删掉语音活动',word_without_voice:'转写缺少语音活动支持',timing_unknown:'时标不全'};
+  const stats={missing:'缺少',partial:'不全',measured:'可用',invalid:'无效'};
+  body='<h3>按原声时间回听</h3><p>转写时间窗'+stats[r.audio.words]+'　 ·　 语音活动记录'+stats[r.audio.vad]+'。转写时间窗可能覆盖停顿，不能单独用来判断截字。</p><div class="row">'+
+   r.audio.events.map(v=>cue(v.at_frame,kinds[v.kind]+' · '+v.at_frame+'f '+(v.text||'')+(v.kind==='word_cut'?(v.voice_at_cut===true?' · 有人声活动':v.voice_at_cut===false?' · 未检出人声活动':' · 活动未知'):''),'hear')).join('')+
+   (r.audio.more?'另有 '+r.audio.more+' 处提示':'')+'</div>';
+ }else{
+  let keep=r.spans.map(([l,u,a,b])=>cue(l,'成片 '+l+'–'+(u-1)+' f　←　原片 '+a+'–'+(b-1)+'f')).join('');
+  let marks=(r.possible_cuts||[]).map(n=>{
+   const span=r.spans.find(([l,u,a,b])=>a<n&&n<b);
+   return span?cue(span[0]+n-span[2],'原 '+n+' → '+(span[0]+n-span[2])+'f'):cue(n,'未保留原切点 '+n+'f','raw');
+  }).join('');
+  body='<div class="report"><div><h3>保留的原片范围</h3><div class="row">'+keep+'</div>'+
+   '<p class="mute">原片共 '+r.source_frames+' 帧。增益 '+txt(r.gain)+' dB'+(r.crop?'，裁剪参数 '+txt(r.crop.join(' ')):'，无局部裁切')+'。</p>'+
+   (r.spans.length>1?'<div class="row">'+cue(r.spans[1][0]-1,'重接前一帧')+cue(r.spans[1][0],'重接后一帧')+cue(r.spans[0][3],'从删去处回放原片','hear')+'</div>':'')+'</div>'+
+   '<div><h3>机位与切换</h3><p>请求中的镜头标记 '+r.shots.length+' 个 · '+(!r.possible_cuts?'原片未检测':'原片变化候选 '+r.possible_cuts.length+' 处 · 保留 '+r.cut_frames.length+' 处')+'</p><div class="row">'+marks+'</div>'+
+   (r.changed_inputs.length?'<p class="warn">生成输入已变化　'+txt(r.changed_inputs.join(' / '))+'</p>':'')+'</div></div>';
+ }
+ $('detail').innerHTML=body;
+}
+$('detail').addEventListener('click',ev=>{
+ const a=ev.target.closest('button');if(!a)return;
+ if(a.dataset.go!==undefined)go(+a.dataset.go);
+ if(a.dataset.raw!==undefined)sourceAt(+a.dataset.raw);
+ if(a.dataset.hear!==undefined)sourceAt(Math.max(0,+a.dataset.hear-fps),true);
+});
+$('tabs').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ activeTab=b.dataset.tab;
+ for(const o of $('tabs').querySelectorAll('button'))o.classList.toggle('on',b===o);
+ panel();
+});
+function jump(text){
+ if(/^\d+f$/.test(text))return Number.parseInt(text,10);
+ if(!/^(?:\d+:){0,2}\d+(?:\.\d+)?$/.test(text))return null;
+ const parts=text.split(':');
+ if(parts.slice(1).some(n=>+n>=60))return -1;
+ return Math.floor(parts.reduce((a,n)=>a*60+(+n),0)*fps+1e-8);
+}
+$('find').onsubmit=e=>{
+ e.preventDefault();const text=$('query').value.trim().toLowerCase(), to=$('results');to.replaceChildren();
+ if(!text)return;
+ const f=jump(text);
+ if(f!=null){
+   if(f<0||f>=d.frames)to.textContent='超出成片范围';else go(f);
+   return;
+ }
+ for(const r of rows){
+  const key=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),q=key(text);
+  const lines=r.planned?.filter(a=>a[1].toLowerCase()===text||(q&&key(a[2]).includes(q)))||[];
+  if(lines.length||[r.id,r.take,...(r.images||[]),...Object.values(r.voices||{})].some(k=>k.toLowerCase()===text)){
+    const b=document.createElement('button');b.textContent=r.id+' · '+stamp(r.start)+(lines.length?'　'+lines[0][2]:'');b.onclick=()=>go(r.start);to.append(b)
+  }
+ }
+ if(!to.childNodes.length)to.textContent='没有匹配的计划对白或资产编号';
+};
+$('scrub').oninput=e=>go(+e.target.value);
+$('prevClip').onclick=()=>go(rows[Math.max(0,current-1)].start);
+$('nextClip').onclick=()=>go(rows[Math.min(current+1,rows.length-1)].start);
+$('back').onclick=()=>go(selected-1);
+$('forward').onclick=()=>go(selected+1);
+$('match').onclick=()=>sourceAt(nativeFrame);
+$('origPlay').onclick=()=>sourceAt(Math.max(0,nativeFrame-2*fps),true);
+$('listen').onclick=()=>{const n=selected;go(n-2*fps);stopAt=n+2*fps;film.play().catch(()=>{stopAt=0})};
+document.addEventListener('keydown',e=>{
+ if(['VIDEO','INPUT','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(selected+(e.key==='ArrowLeft'?-1:1))}
+});
+function step(){
+ if(film.paused)return;
+ const n=cur(film,d.frames);sync(n,false);nativeClock();
+ if(stopAt&&n>=stopAt){stopAt=0;film.pause();return}
+ watcher=requestAnimationFrame(step)
+}
+film.onplay=()=>{src.pause();cancelAnimationFrame(watcher);watcher=requestAnimationFrame(step)};
+film.onpause=()=>{cancelAnimationFrame(watcher);if(src.paused)sync(cur(film,d.frames),true)};
+film.onseeked=()=>{if(film.paused&&src.paused)sync(cur(film,d.frames),true)};
+src.onplay=()=>{stopAt=0;film.pause()};
+src.ontimeupdate=src.onseeked=nativeClock;
+film.onerror=()=>{$('message').textContent='成片无法加载，请将页面保存在导出目录中。'};
+src.onerror=()=>{$('place').textContent='找不到原片'};
+function route(){const f=jump(location.hash.slice(1));go(f!==null&&f>=0&&f<d.frames?f:0)}
+window.onhashchange=route;
+if(film.readyState>=1)route();else film.addEventListener('loadedmetadata',route,{once:true});
+</script></body></html>

@@ -1,0 +1,3 @@
+# Optional editing and delivery dependencies. Planning uses the standard library.
+numpy
+Pillow
