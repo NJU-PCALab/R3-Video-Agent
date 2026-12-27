@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "r3-film"
+HARNESS = ROOT / "harness"
 
 
 class Distribution(unittest.TestCase):
@@ -20,7 +20,7 @@ class Distribution(unittest.TestCase):
                         CODEX_HOME=str(self.home / "client"))
         self.link = self.home / "client" / "skills" / "r3-film"
         self.project = self.home / "one scene"
-        self.script = SKILL / "scripts" / "film.py"
+        self.script = HARNESS / "scripts" / "film.py"
 
     def run_cli(self, *args, expected=0):
         p = subprocess.run([sys.executable, "-B", "-S", *args], cwd=self.home, env=self.env,
@@ -32,8 +32,9 @@ class Distribution(unittest.TestCase):
     def test_install_and_plan_without_packages(self):
         for _ in range(2):
             self.run_cli(ROOT / "install.py")
-        self.assertTrue(self.link.is_symlink())
-        self.assertEqual(self.link.resolve(), SKILL)
+        self.assertEqual((self.link / "SKILL.md").resolve(), HARNESS / "HARNESS.md")
+        for name in ("agents", "assets", "references", "renderer", "scripts"):
+            self.assertEqual((self.link / name).resolve(), HARNESS / name)
         cli = (self.link / "scripts" / "film.py", self.project)
         self.run_cli(*cli, "init")
         self.run_cli(*cli, "plan")
@@ -46,8 +47,18 @@ class Distribution(unittest.TestCase):
         for name in ("images", "takes", "voices"):
             self.assertFalse((self.project / name).exists())
         self.run_cli(ROOT / "install.py", "--remove")
-        self.assertFalse(self.link.is_symlink())
+        self.assertFalse(self.link.exists())
         self.assertTrue((self.project / "film.json").exists())
+
+    def test_upgrade_only_our_legacy_link(self):
+        self.link.parent.mkdir(parents=True)
+        self.link.symlink_to(ROOT / "skills" / "r3-film", target_is_directory=True)
+        self.run_cli(ROOT / "install.py")
+        self.assertEqual((self.link / "SKILL.md").resolve(), HARNESS / "HARNESS.md")
+        marker = self.link / "notes.txt"
+        marker.write_text("keep")
+        self.run_cli(ROOT / "install.py", "--remove", expected=1)
+        self.assertEqual(marker.read_text(), "keep")
 
     def test_foreign_installation_survives(self):
         self.link.mkdir(parents=True)
@@ -71,7 +82,7 @@ class Distribution(unittest.TestCase):
         for name in ("ffprobe", "ffmpeg", "nvidia-smi"):
             (self.home / name).symlink_to(sys.executable)
         self.env["PATH"] = str(self.home)
-        cfg = json.loads((SKILL / "assets/runtime.example.json").read_text())
+        cfg = json.loads((HARNESS / "assets/runtime.example.json").read_text())
         ref = self.home / "Ref2VA"
         ref.mkdir()
         adapter = self.home / "adapter.safetensors"

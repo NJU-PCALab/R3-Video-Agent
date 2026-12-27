@@ -38,7 +38,7 @@ Use [cycle](cycle.md). Wait inside the same command. Resume the same batch after
 
 **Remember.** Use `note remember` for one observation. For tested changes use `lesson response/OLD response/NEW reflections "What changed, result, limitation" --outcome mixed`. Both source files must verify. Use better, mixed or worse. The local journal stores both hashes and changed request fields. Subsequent briefs surface up to three relevant notes by clip or topic. Mixed outcomes and multiple changed fields do not establish a causal rule.
 
-**Improve the skill separately.** Keep project facts private. Before generalizing a lesson, strip identifying details, reproduce on another story, include an opposing case, and compare identical inputs for review load, missed defects and quality. Promote reusable directions to the relevant reference only after this check, with a regression fixture and rollback. No automated writes to global prompts or other projects.
+**Improve the harness separately.** Keep project facts private. Before generalizing a lesson, strip identifying details, reproduce on another story, include an opposing case, and compare identical inputs for review load, missed defects and quality. Promote reusable directions to the relevant reference only after this check, with a regression fixture and rollback. No automated writes to global prompts or other projects.
 
 Use the [independent method review](evolve.md) for transfer. The active suggestions in a brief are rehearsals to consider, never automatic changes. If the current project has contrary evidence, do not repeat the suggestion.
 

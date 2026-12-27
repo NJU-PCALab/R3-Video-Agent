@@ -13,8 +13,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'r3-film'
-F = SKILL / 'scripts' / 'film.py'
+HARNESS = Path(__file__).resolve().parents[1] / 'harness'
+F = HARNESS / 'scripts' / 'film.py'
 sys.path.insert(0, str(F.parent))
 import batch
 import board
@@ -30,7 +30,7 @@ class Project(unittest.TestCase):
         temp = tempfile.TemporaryDirectory(prefix='film space ')
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.project = worker.load(SKILL / 'assets' / 'example.json')
+        self.project = worker.load(HARNESS / 'assets' / 'example.json')
         self.clip = self.project['clips'][0]
         self.save()
 
@@ -217,7 +217,7 @@ class Recovery(Project):
 
     def test_job_snapshot(self):
         self.attach()
-        cfg = dict(workers=str(SKILL/'renderer'), video=dict())
+        cfg = dict(workers=str(HARNESS/'renderer'), video=dict())
         spec=batch.manifest(self.root,self.project,['c01'],0,cfg)
         self.clip['seed'] += 1
         with self.assertRaisesRegex(ValueError,'changed after queueing'):

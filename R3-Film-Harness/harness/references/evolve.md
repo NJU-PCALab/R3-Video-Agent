@@ -4,9 +4,9 @@ Use this **separate maintenance task** when authorized to generalize evidence. A
 
 ## Start with the actual production record
 
-Run `python3 -B "$SKILL/scripts/evolve.py" inbox "$A" "$B"` with the explicit film directories. This read-only pass reads paired lessons and original request receipts. It shows project numbers in argument order, clip, topic, and the action worth checking. It does not emit the script or review prose. Opposing or uncertain examples come first. `local_only` cannot support an isolated claim. Check any `check_receipts` before drawing conclusions. Do not omit a contradictory film. The inbox skips evidence already logged.
+Run `python3 -B "$HARNESS/scripts/evolve.py" inbox "$A" "$B"` with the explicit film directories. This read-only pass reads paired lessons and original request receipts. It shows project numbers in argument order, clip, topic, and the action worth checking. It does not emit the script or review prose. Opposing or uncertain examples come first. `local_only` cannot support an isolated claim. Check any `check_receipts` before drawing conclusions. Do not omit a contradictory film. The inbox skips evidence already logged.
 
-Use meaningful, stable topic IDs for a witnessed problem, for example `direction_leak`, `empty_hands`, `reply_tail` or `aperture`. Do not tag every clip with every topic. In a film with contrary evidence a matching topic will be suppressed locally even before a separate review can suspend it for other projects. An adopted method lives in the private Skill lookup rather than in a globally rewritten instruction file.
+Use meaningful, stable topic IDs for a witnessed problem, for example `direction_leak`, `empty_hands`, `reply_tail` or `aperture`. Do not tag every clip with every topic. In a film with contrary evidence a matching topic will be suppressed locally even before a separate review can suspend it for other projects. An adopted method lives in the private method registry rather than in a globally rewritten instruction file.
 
 ## What can transfer
 
@@ -25,7 +25,7 @@ Before recording, watch both native takes and the retained edit. Check comparabl
 
 ## Worked example
 
-Set `E="$SKILL/scripts/evolve.py"`. Use absolute paths for distinct film folders A, B and C. Keep one stable ASCII family ID for all adaptations, chapters, retitles and versions of the same story. Every film needs a title and clip beats. Write an ordinary [verified lesson](long.md) in each film, for example `lesson c01/OLD c01/NEW direction_leak "Listened to both, no extra words, line intact" --outcome better` with real take IDs and observations. For a positive result, explicitly select NEW and keep its plan and references current.
+Set `E="$HARNESS/scripts/evolve.py"`. Use absolute paths for distinct film folders A, B and C. Keep one stable ASCII family ID for all adaptations, chapters, retitles and versions of the same story. Every film needs a title and clip beats. Write an ordinary [verified lesson](long.md) in each film, for example `lesson c01/OLD c01/NEW direction_leak "Listened to both, no extra words, line intact" --outcome better` with real take IDs and observations. For a positive result, explicitly select NEW and keep its plan and references current.
 
 ```sh
 python3 -B "$E" record "$A" direction_leak sound --family ferry --reviewed-by codex
@@ -87,8 +87,8 @@ The additional setting intervention tests restoring the same established set on 
 runs the same extractor as the following read-only command. Add `--save` to backfill
 the private diagnostic index. No method changes, paid requests or new takes occur.
 
-    python3 -B "$SKILL/scripts/transfer.py" "$A" "$B" --edition final
-    python3 -B "$SKILL/scripts/transfer.py" "$A" "$B" --edition final --save
+    python3 -B "$HARNESS/scripts/transfer.py" "$A" "$B" --edition final
+    python3 -B "$HARNESS/scripts/transfer.py" "$A" "$B" --edition final --save
 
 The extractor verifies the accepted cut and its frozen master timeline, rechecks both
 media and H3 request receipts, compares the actual delta to the journal, and counts

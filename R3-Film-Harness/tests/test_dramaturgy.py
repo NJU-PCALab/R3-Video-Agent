@@ -7,15 +7,15 @@ import sys
 import tempfile
 import unittest
 
-SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'r3-film'
-sys.path.insert(0, str(SKILL / 'scripts'))
+HARNESS = Path(__file__).resolve().parents[1] / 'harness'
+sys.path.insert(0, str(HARNESS / 'scripts'))
 from direct import compile_clip
 from dramaturgy import preview
 
 
 class Dramaturgy(unittest.TestCase):
     def setUp(self):
-        self.film = json.loads((SKILL / 'assets' / 'example.json').read_text())
+        self.film = json.loads((HARNESS / 'assets' / 'example.json').read_text())
         self.clip = self.film['clips'][0]
         self.call, self.bell, self.turn = self.clip['shots']
 
@@ -25,7 +25,7 @@ class Dramaturgy(unittest.TestCase):
             data = json.dumps(self.film).encode()
             path.write_bytes(data)
             result = subprocess.run(
-                [sys.executable, '-B', str(SKILL / 'scripts' / 'film.py'), work,
+                [sys.executable, '-B', str(HARNESS / 'scripts' / 'film.py'), work,
                  'story', '--clip', 'c01'], check=True, capture_output=True, text=True)
             self.assertEqual(list(path.parent.iterdir()), [path])
             self.assertEqual(path.read_bytes(), data)

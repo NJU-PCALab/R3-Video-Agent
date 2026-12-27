@@ -8,7 +8,7 @@ import shutil
 import unittest
 from unittest.mock import patch
 
-from test_skill import Project, SKILL
+from test_harness import Project, HARNESS
 from direct import compile_clip,bind
 import board, direct, inventory, kit, worker, sources, prepare, film
 
@@ -256,7 +256,7 @@ class Assets(Project):
             worker.execute('video',{},0,d,dict(seed=2),lambda p:{})
         self.assertFalse((d/'request.json').exists())
         import runpy
-        read=runpy.run_path(str(SKILL/'renderer/scripts/h3_diffsynth_worker.py'))['reference_bytes']
+        read=runpy.run_path(str(HARNESS/'renderer/scripts/h3_diffsynth_worker.py'))['reference_bytes']
         c={'sha256':worker.digest(a)}
         self.assertEqual(read(a,c).read(),b'old')
         a.write_bytes(b'new')
@@ -316,7 +316,7 @@ class Assets(Project):
         self.clip['shots'][0]['want']={'yan':{'hands':'empty'}}
         self.save()
         def accept():
-            return batch.manifest(self.root,self.project,['c01'],0,dict(workers=str(SKILL/'renderer'),video={}))
+            return batch.manifest(self.root,self.project,['c01'],0,dict(workers=str(HARNESS/'renderer'),video={}))
         def mark(grade,hands):
             inventory.mark(self.root,self.project,'yan','portrait',['yan'],hands,'',grade,'')
         with self.assertRaisesRegex(ValueError,'Review assets'):accept()
@@ -350,7 +350,7 @@ class Assets(Project):
     def test_completed_batch_attestation_checks_actual_request(self):
         import batch
         self.attach()
-        cfg=dict(workers=str(SKILL/'renderer'),video={})
+        cfg=dict(workers=str(HARNESS/'renderer'),video={})
         spec=batch.manifest(self.root,self.project,['c01'],0,cfg)
         job=self.root/'batches'/worker.fingerprint(spec)[:16]
         worker.write(job/'approved.json',spec)

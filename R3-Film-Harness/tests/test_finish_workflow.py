@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-import test_skill as fixtures
+import test_harness as fixtures
 import casebook, cut, post, review, worker
 from conform import tracks_for
 

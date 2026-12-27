@@ -7,15 +7,15 @@ import sys
 import tempfile
 import unittest
 
-SKILL = Path(__file__).resolve().parents[1] / 'skills' / 'r3-film'
-sys.path.insert(0, str(SKILL / 'scripts'))
+HARNESS = Path(__file__).resolve().parents[1] / 'harness'
+sys.path.insert(0, str(HARNESS / 'scripts'))
 from dramaturgy import turns
 from direct import compile_clip
 
 
 class Turns(unittest.TestCase):
     def setUp(self):
-        self.film = json.loads((SKILL/'assets'/'example.json').read_text())
+        self.film = json.loads((HARNESS/'assets'/'example.json').read_text())
         self.a, self.b, self.c = self.film['clips'][0]['shots']
 
     def test_unannotated_and_unchanged(self):
@@ -56,7 +56,7 @@ class Turns(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'film.json'
             path.write_text(json.dumps(self.film))
-            cmd=[sys.executable,'-B',str(SKILL/'scripts/film.py'),d,'story','--turns']
+            cmd=[sys.executable,'-B',str(HARNESS/'scripts/film.py'),d,'story','--turns']
             r=subprocess.run(cmd,check=True,capture_output=True,text=True)
             self.assertEqual(json.loads(r.stdout),turns(self.film))
             for args in (['--actual'],['--clip','c01'],['--cut','example']):

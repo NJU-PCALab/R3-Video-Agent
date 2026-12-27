@@ -9,7 +9,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-import test_skill as fixtures
+import test_harness as fixtures
 import cut, evolve, handoff, worker
 
 

@@ -2,7 +2,9 @@
 
 **Revise, Replan, Remember: An Agentic Harness for Self-Improving Long-Form Audiovisual Storytelling**
 
-[Technical report](https://arxiv.org/html/2612.21802) · [PDF](docs/R3_VideoAgent.pdf) · [Project page](https://chenzhaonju.github.io/R3Agent/) · [Choose a version](#choose-a-version) · [Install the latest Harness](R3-Film-Harness/README.md#install)
+[**R³ Film Harness**](R3-Film-Harness/) is our latest release, a **self-evolving agentic harness** for filmmaking. It revises shots as a film takes shape and tests which directing decisions carry over to new stories.
+
+[How it evolves](#how-the-harness-evolves) · [Technical report](https://arxiv.org/html/2612.21802) · [PDF](docs/R3_VideoAgent.pdf) · [Project page](https://chenzhaonju.github.io/R3Agent/) · [Choose a version](#choose-a-version) · [Install the latest Harness](R3-Film-Harness/README.md#install)
 
 ## [▶ Watch the R³ Film Harness demo · 02:59](https://chenzhaonju.github.io/R3Agent/#demo)
 
@@ -26,7 +28,7 @@ All three versions use feedback from generated footage to shape what gets filmed
 | --- | --- | --- |
 | **1 · R³ Video Agent** · original research release | Study the [technical report](docs/R3_VideoAgent.pdf), run the command-line pipeline and inspect shot decisions and memory. | [Original CLI guide](#command-line-harness) · [Source](lite/) |
 | **2 · R³ Film Studio** · visual application | Work in a local browser, direct scenes step by step or run automatic production, then edit on a timeline. | [Open the Studio](R³_Film_Studio/README.md#open-the-studio) · [Interface](#r-film-studio) |
-| **3 · R³ Film Harness** · latest | Direct a film in a Codex conversation, review batches of takes and return to a saved production for revisions. | [Install](R3-Film-Harness/README.md#install) · [Source](R3-Film-Harness/) · [Design](R3-Film-Harness/DESIGN.md) |
+| **3 · R³ Film Harness** · latest | Direct a film from script to final cut, compare takes and test reusable methods across stories. | [Install](R3-Film-Harness/README.md#install) · [Source](R3-Film-Harness/) · [Design](R3-Film-Harness/DESIGN.md) |
 
 ## R³ Film Harness
 
@@ -36,13 +38,26 @@ Give the director a brief, a running time, a language and a stopping point. Code
 - **Replan** future shots around what the audience has already seen and heard. Preserve the footage that works.
 - **Remember** what changed and whether it helped. A failed repair can be just as useful as a successful one.
 
+### How the harness evolves
+
+A director hears an actor read a stage direction aloud. Removing the extra words fixes one take. **When should the next film try the same repair?** R³ keeps two kinds of knowledge separate.
+
+| What carries forward | How it affects a new film |
+| --- | --- |
+| **A question to ask** | A verified case can remind the director to listen for unintended speech. The director checks the new footage before deciding whether to intervene. |
+| **A method to try** | A specific change must improve selected takes in two independent story families, then pass a test reserved in advance on a third, unseen story. A reviewer explicitly adopts the method before it can appear in a matching shot brief. |
+
+A mixed or worse result blocks a candidate or suspends an active method. Rollback retires the method and preserves its history. This process changes the guidance available to the director. Model weights and earlier cuts stay intact.
+
+[Follow the full learning cycle](R3-Film-Harness/README.md#how-self-evolution-works) · [See a worked example](R3-Film-Harness/harness/references/evolve.md#worked-example) · [Inspect the implementation](R3-Film-Harness/harness/scripts/evolve.py)
+
 ### Try a storyboard offline
 
 With Python 3.10+ on macOS or Linux, run this from the repository root. The sample uses the standard library and needs no model weights, API keys or GPU.
 
 ```sh
 cd R3-Film-Harness
-F="$PWD/skills/r3-film/scripts/film.py"
+F="$PWD/harness/scripts/film.py"
 D="$(mktemp -d)/courier"
 python3 -B "$F" "$D" init
 python3 -B "$F" "$D" plan
@@ -51,15 +66,15 @@ printf '%s\n' "$D/board.html"
 
 Open the printed path in your browser. In the nine-second scene, a bicycle courier pauses outside a closed shop. Look for the cut to the bell at four seconds and the reaction at six. Change the second shot in `film.json` and rerun `plan` to see the new board.
 
-### Direct your own film
+### Install and direct your own film
 
-From the same `R3-Film-Harness` directory, run `python3 install.py` to link the skill, then start a fresh Codex conversation. For example, try this brief.
+From the same `R3-Film-Harness` directory, run `python3 install.py` to register the harness as a Codex Skill, then start a fresh Codex conversation. For example, try this brief.
 
 > $r3-film Plan a 60-second drama in Mandarin. A watchmaker recognizes a watch he buried with his father. Keep the action in one shop. Show me the script, dialogue and storyboard before rendering.
 
-The installer links the skill only. Rendering uses a separately provisioned Linux GPU host with Qwen Image, MiniMax H3 Ref2VA and the Pika six-step adapter. Directing and review require an active Codex session. Keep each production outside the checkout so you can resume it after updating the code.
+Rendering uses a separately provisioned Linux GPU host with Qwen Image, MiniMax H3 Ref2VA and the Pika six-step adapter. Directing and review require an active Codex session. Keep each production outside the checkout so you can resume it after updating the code.
 
-[Renderer setup](R3-Film-Harness/skills/r3-film/references/renderer.md) · [Remote GPU](R3-Film-Harness/skills/r3-film/references/remote.md) · [Review takes](R3-Film-Harness/skills/r3-film/references/cycle.md) · [Edit and mix](R3-Film-Harness/skills/r3-film/references/post.md) · [Resume a project](R3-Film-Harness/README.md#resume-a-project)
+[Renderer setup](R3-Film-Harness/harness/references/renderer.md) · [Remote GPU](R3-Film-Harness/harness/references/remote.md) · [Review takes](R3-Film-Harness/harness/references/cycle.md) · [Edit and mix](R3-Film-Harness/harness/references/post.md) · [Resume a project](R3-Film-Harness/README.md#resume-a-project)
 
 ## R³ Film Studio
 
@@ -81,7 +96,7 @@ The installer links the skill only. Rendering uses a separately provisioned Linu
 
 ## Command-line harness
 
-This is the **original research release** described in the [technical report](docs/R3_VideoAgent.pdf). Run the following commands from the repository root. The [Codex skill](R3-Film-Harness/README.md) and [visual application](R³_Film_Studio/README.md) have separate instructions.
+This is the **original research release** described in the [technical report](docs/R3_VideoAgent.pdf). Run the following commands from the repository root. The [R³ Film Harness](R3-Film-Harness/README.md) and [visual application](R³_Film_Studio/README.md) have separate instructions.
 
 Give the harness a story, a cast with stable identities, a language and a duration window. It drafts and reviews the screenplay, prepares a shot plan, generates reference assets, then produces and reviews one audiovisual shot at a time. The main outputs are a film with its native soundtrack, an ordered record of the selected takes and a report with unresolved review findings.
 

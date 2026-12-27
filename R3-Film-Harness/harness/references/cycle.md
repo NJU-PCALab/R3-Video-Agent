@@ -1,6 +1,6 @@
 # One director pass per batch
 
-This is the production path for narrative video. Use the installed local Skill as the editorial owner, including for SSH renders. Start an existing project with `cycle status` before sending jobs. Projects created with `init` are managed immediately. Collect any legacy jobs first. Keep one ASCII story-family ID across adaptations.
+This is the production path for narrative video. Use the installed local harness as the editorial owner, including for SSH renders. Start an existing project with `cycle status` before sending jobs. Projects created with `init` are managed immediately. Collect any legacy jobs first. Keep one ASCII story-family ID across adaptations.
 
     python3 -B "$F" "$D" cycle family orchard
     python3 -B "$F" "$D" cycle preview c01 c02 c03 c04

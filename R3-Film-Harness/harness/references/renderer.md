@@ -50,11 +50,11 @@ python -c 'from diffsynth.pipelines.minimax_h3_audio_video import MiniMaxH3Pipel
 From the repository root, copy the [runtime template](../assets/runtime.example.json) once. The command preserves an existing file.
 
 ```sh
-SKILL="$PWD/skills/r3-film"
-F="$SKILL/scripts/film.py"
+HARNESS="$PWD/harness"
+F="$HARNESS/scripts/film.py"
 mkdir -p "$HOME/.config/r3-film"
 export R3_RUNTIME="$HOME/.config/r3-film/local.json"
-test -e "$R3_RUNTIME" || cp "$SKILL/assets/runtime.example.json" "$R3_RUNTIME"
+test -e "$R3_RUNTIME" || cp "$HARNESS/assets/runtime.example.json" "$R3_RUNTIME"
 ```
 
 Edit that file. Use absolute paths. JSON does not expand shell variables. Set both interpreter paths, the image directory, the DiffSynth project root, the Ref2VA directory and the adapter file. Use a dedicated writable `locks` directory shared by all processes using the same GPUs. The default is a directory named `locks` beside the profile.

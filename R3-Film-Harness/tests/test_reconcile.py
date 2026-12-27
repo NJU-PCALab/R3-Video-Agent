@@ -11,7 +11,7 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-import test_skill as fixtures
+import test_harness as fixtures
 import batch
 import film
 import remote
@@ -29,7 +29,7 @@ class Recovery(fixtures.Project):
         self.project['clips'].append(dict(self.clip,id='c02',seed=4))
         self.save()
         self.ids=['c01','c02']
-        self.cfg=dict(workers=str(fixtures.SKILL/'renderer'),video={})
+        self.cfg=dict(workers=str(fixtures.HARNESS/'renderer'),video={})
         self.spec=batch.manifest(self.root,self.project,self.ids,0,self.cfg)
         self.key=worker.fingerprint(self.spec)[:16]
         self.job=self.root/'batches'/self.key

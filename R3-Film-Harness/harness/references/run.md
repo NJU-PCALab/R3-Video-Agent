@@ -1,9 +1,10 @@
 # Working with the film folder
 
-Use Python 3.10+ and the standard library to plan. FFmpeg and FFprobe are needed for media inspection and export. Render on a provisioned Linux GPU host using the bundled adapters. No language model key or studio daemon is needed. Use the actual directory containing SKILL.md as SKILL.
+Use Python 3.10+ and the standard library to plan. FFmpeg and FFprobe are needed for media inspection and export. Render on a provisioned Linux GPU host using the bundled adapters. No language model key or studio daemon is needed. Set `HARNESS` to the directory containing `HARNESS.md`. From the R3-Film-Harness checkout, run
 
 ```sh
-F="$SKILL/scripts/film.py"
+HARNESS="$PWD/harness"
+F="$HARNESS/scripts/film.py"
 D="$HOME/films/courier-pilot"
 python3 -B "$F" "$D" init
 python3 -B "$F" "$D" doctor

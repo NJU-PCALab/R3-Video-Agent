@@ -3,7 +3,7 @@
 After picture lock, follow [post-production](post.md) for selective trims, speed changes, scoring, listening checks and a reversible delivery loop. Retain this export and its journal as the source.
 
 
-Start with the user's actual export. Keep the source clock and the finished film clock separate. The following examples use `F="$SKILL/scripts/film.py"`, the film directory D, and a cut named `master`. Find available names in the film's `cuts` directory. Use a specific older cut when that is the one the user saw.
+Start with the user's actual export. Keep the source clock and the finished film clock separate. The following examples use `F="$HARNESS/scripts/film.py"`, the film directory D, and a cut named `master`. Find available names in the film's `cuts` directory. Use a specific older cut when that is the one the user saw.
 
 ## Locate the concern
 

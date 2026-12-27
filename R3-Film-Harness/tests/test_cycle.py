@@ -1,7 +1,7 @@
 """Offline film loop; local renderer stub emits real audio/video containers."""
 import json
 from unittest.mock import patch
-import test_skill as base
+import test_harness as base
 import cycle,cut,worker,remote,review
 
 

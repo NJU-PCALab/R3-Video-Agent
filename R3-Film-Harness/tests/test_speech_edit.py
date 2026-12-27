@@ -2,7 +2,7 @@
 import json
 import unittest
 
-import test_skill as fixtures
+import test_harness as fixtures
 import review
 import worker
 from speech_edit import review_audio

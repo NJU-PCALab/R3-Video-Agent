@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills' / 'r3-film' / 'scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'harness' / 'scripts'))
 import contacts
 from worker import digest, fingerprint, load, write
 
